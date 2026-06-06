@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpStudy Academy — Acceder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#090909; --red:#e8172e; --red2:#ff2a3d; --red-glow:rgba(232,23,46,0.2); --white:#f0f0f0; --muted:#888; --border:#1e1e1e; --card:#111; --card2:#161616; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html,body { height:100%; }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--white); display:flex; min-height:100vh; }
+
+    /* === 1. PANEL IZQUIERDO === */
+    .left-panel { width:400px; min-width:400px; background:var(--card); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:40px; position:relative; overflow:hidden; }
+    .left-panel::before { content:''; position:absolute; width:400px; height:400px; background:radial-gradient(circle,rgba(232,23,46,0.08) 0%,transparent 70%); bottom:-100px; left:-100px; pointer-events:none; }
+    .panel-logo { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:3px; }
+    .panel-logo span { color:var(--red); }
+    .panel-quote { margin-top:auto; padding-top:40px; }
+    .panel-quote blockquote { font-size:1.35rem; font-weight:300; line-height:1.55; margin-bottom:16px; }
+    .panel-quote blockquote strong { color:var(--red); font-weight:700; }
+    .panel-quote cite { font-size:0.75rem; color:var(--muted); font-style:normal; }
+    .panel-stats { display:flex; gap:28px; margin-top:40px; padding-top:28px; border-top:1px solid var(--border); }
+    .ps-num { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:var(--red); letter-spacing:2px; }
+    .ps-label { font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; }
+
+    /* === 2. PANEL DERECHO === */
+    .right-panel { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 24px; position:relative; overflow:hidden; }
+    .right-panel::before { content:''; position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(232,23,46,0.05) 0%,transparent 65%); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
+    .right-panel::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(232,23,46,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(232,23,46,0.025) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; }
+
+    /* === 3. CONTENEDOR DEL FORMULARIO === */
+    .form-wrap { width:100%; max-width:400px; position:relative; z-index:1; }
+
+    /* === 4. PANTALLAS (SCREENS) === */
+    .screen { display:none; animation:fadeUp 0.4s ease both; }
+    .screen.active { display:block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    /* === 5. CABECERA DE CADA PANTALLA === */
+    .screen-tag { font-size:0.63rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--red); margin-bottom:10px; }
+    .screen-title { font-family:'Syne',sans-serif; font-size:1.75rem; font-weight:800; line-height:1.15; margin-bottom:6px; }
+    .screen-sub { font-size:0.84rem; color:var(--muted); margin-bottom:28px; line-height:1.6; }
+
+    /* === 6. TABS LOGIN / REGISTRO === */
+    .auth-tabs { display:flex; background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:4px; margin-bottom:24px; }
+    .auth-tab { flex:1; padding:9px; border-radius:9px; border:none; background:transparent; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:600; cursor:pointer; transition:all 0.2s; }
+    .auth-tab.active { background:var(--red); color:white; box-shadow:0 2px 12px var(--red-glow); }
+
+    /* === 7. CAMPOS DEL FORMULARIO === */
+    .field { margin-bottom:13px; }
+    .field label { display:block; font-size:0.7rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+    .field input { width:100%; padding:12px 15px; background:var(--card2); border:1px solid var(--border); border-radius:11px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.88rem; outline:none; transition:border-color 0.2s,box-shadow 0.2s; }
+    .field input:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(232,23,46,0.08); }
+    .field input::placeholder { color:#2a2a2a; }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+    .divider { display:flex; align-items:center; gap:12px; margin:18px 0; font-size:0.72rem; color:var(--muted); }
+    .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    /* === 8. BOTÓN GOOGLE === */
+    .google-btn { width:100%; padding:12px; background:var(--card2); border:1px solid var(--border); border-radius:11px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.86rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:all 0.2s; margin-bottom:14px; }
+    .google-btn:hover { border-color:#333; background:#141414; }
+
+    /* === 9. BOTÓN PRINCIPAL ROJO === */
+    .main-btn { width:100%; padding:14px; background:var(--red); border:none; border-radius:11px; color:white; font-family:'Syne',sans-serif; font-size:0.93rem; font-weight:700; cursor:pointer; transition:all 0.25s; box-shadow:0 4px 24px var(--red-glow); margin-top:4px; }
+    .main-btn:hover { background:var(--red2); transform:translateY(-2px); box-shadow:0 8px 32px var(--red-glow); }
+    .main-btn:disabled { opacity:0.3; cursor:not-allowed; transform:none; }
+    .form-footer { text-align:center; font-size:0.76rem; color:var(--muted); margin-top:16px; }
+    .form-footer a { color:var(--red); cursor:pointer; font-weight:600; }
+
+    /* === 10. BARRA DE PROGRESO === */
+    .progress-wrap { margin-bottom:32px; }
+    .progress-header { display:flex; justify-content:space-between; margin-bottom:9px; }
+    .progress-step { font-size:0.7rem; font-weight:700; color:var(--muted); }
+    .progress-pct { font-size:0.7rem; font-weight:700; color:var(--red); }
+    .progress-bar { height:3px; background:var(--border); border-radius:10px; overflow:hidden; }
+    .progress-fill { height:100%; background:var(--red); border-radius:10px; transition:width 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+
+    /* === 11. GRID DE OPCIONES === */
+    .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:22px; }
+    .opt-grid.three { grid-template-columns:1fr 1fr 1fr; }
+    .opt-btn { padding:13px 10px; background:var(--card2); border:1px solid var(--border); border-radius:11px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:500; cursor:pointer; text-align:center; transition:all 0.18s; }
+    .opt-btn:hover { border-color:rgba(232,23,46,0.35); }
+    .opt-btn.sel { background:var(--red); border-color:var(--red); color:white; font-weight:700; }
+
+    /* === 12. CHIPS DE MATERIAS === */
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:22px; }
+    .chip { padding:7px 13px; background:var(--card2); border:1px solid var(--border); border-radius:50px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:500; cursor:pointer; transition:all 0.18s; }
+    .chip:hover { border-color:rgba(232,23,46,0.35); }
+    .chip.sel { background:var(--red); border-color:var(--red); }
+
+    /* === 13. GRID DE NOTAS === */
+    .nota-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:22px; }
+    .nota-btn { aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--card2); border:1px solid var(--border); border-radius:11px; cursor:pointer; transition:all 0.18s; font-weight:700; font-size:0.95rem; }
+    .nota-btn:hover { border-color:rgba(232,23,46,0.35); }
+    .nota-btn.sel { background:var(--red); border-color:var(--red); color:white; }
+    .nb-label { font-size:0.55rem; color:var(--muted); margin-top:2px; font-weight:400; }
+    .nota-btn.sel .nb-label { color:rgba(255,255,255,0.7); }
+
+    /* === 14. SLIDER DE OBJETIVO === */
+    .slider-val { font-family:'Bebas Neue',sans-serif; font-size:4rem; color:var(--red); letter-spacing:2px; text-align:center; margin-bottom:12px; }
+    .slider-val span { font-size:1.3rem; color:var(--muted); }
+    input[type=range] { width:100%; -webkit-appearance:none; height:4px; border-radius:10px; background:linear-gradient(to right,var(--red) var(--val,60%),var(--border) var(--val,60%)); outline:none; cursor:pointer; margin-bottom:8px; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(232,23,46,0.2); cursor:pointer; }
+    .slider-labels { display:flex; justify-content:space-between; font-size:0.65rem; color:var(--muted); margin-bottom:24px; }
+
+    /* === 15. TARJETA RESUMEN FINAL === */
+    .summary-card { background:var(--card2); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:22px; text-align:left; }
+    .sc-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--border); font-size:0.8rem; }
+    .sc-row:last-child { border:none; }
+    .sc-key { color:var(--muted); }
+    .sc-val { font-weight:700; }
+    .sc-val.red { color:var(--red); }
+
+    /* === 16. TARJETA RESUMEN FINAL === */
+    .final-wrap { text-align:center; padding:10px 0; }
+    .final-emoji { font-size:3.5rem; display:block; margin-bottom:18px; animation:pop 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+    @keyframes pop { from{transform:scale(0)} to{transform:scale(1)} }
+    .final-wrap h2 { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:3px; margin-bottom:8px; }
+    .final-wrap h2 span { color:var(--red); }
+    .final-wrap p { font-size:0.84rem; color:var(--muted); margin-bottom:24px; line-height:1.7; }
+
+    /* === 17. BOTÓN ATRÁS === */
+    .back-btn { background:transparent; border:none; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:0.78rem; cursor:pointer; display:block; text-align:center; width:100%; margin-top:13px; transition:color 0.2s; }
+    .back-btn:hover { color:var(--white); }
+
+    @media (max-width:768px) { .left-panel { display:none; } .right-panel { padding:32px 20px; align-items:flex-start; padding-top:52px; } }
+  </style>
+</head>
+<body>
+
+<div class="left-panel">
+  <div class="panel-logo">Up<span>Study</span> Academy</div>
+  <div class="panel-quote">
+    <blockquote>"Estudiar más no es la solución.<br>Estudiar <strong>mejor</strong> sí lo es."</blockquote>
+    <cite>— Fundador de UpStudy Academy</cite>
+    <div class="panel-stats">
+      <div class="ps-item"><div class="ps-num">10</div><div class="ps-label">Nota objetivo</div></div>
+      <div class="ps-item"><div class="ps-num">3€</div><div class="ps-label">Plan Pro</div></div>
+      <div class="ps-item"><div class="ps-num">24/7</div><div class="ps-label">Disponible</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="right-panel">
+<div class="form-wrap">
+
+  <!-- ════════════════════════════
+       1. PANTALLA: NOMBRE + EMAIL
+  ════════════════════════════ -->
+  <div class="screen active" id="s-auth">
+    <div class="screen-tag">UpStudy Academy</div>
+    <h2 class="screen-title">¡Bienvenido! Cuéntanos sobre ti</h2>
+    <p class="screen-sub">Rellena tus datos para personalizar UpStudy 😄</p>
+    <div class="field">
+      <label>Tu nombre</label>
+      <input type="text" id="inputNombre" placeholder="Ej: Ismael" oninput="checkForm()">
+    </div>
+    <div class="field">
+      <label>Tu correo</label>
+      <input type="email" id="inputEmail" placeholder="tu@email.com" oninput="checkForm()">
+    </div>
+    <button class="main-btn" id="btnNombre" onclick="startOnboarding()" disabled>Continuar →</button>
+  </div>
+
+  <!-- ════════════════════════════
+       1B. PANTALLA: PROPÓSITOS
+  ════════════════════════════ -->
+  <div class="screen" id="s-propositos">
+    <div class="progress-wrap">
+      <div class="progress-header"><span class="progress-step">Paso 1 de 6 — Propósitos</span><span class="progress-pct">16%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:16%"></div></div>
+    </div>
+    <div class="screen-tag">Motivación</div>
+    <h2 class="screen-title">¿Cuál es tu objetivo?</h2>
+    <p class="screen-sub">Elige todos los que se apliquen. UpStudy se adaptará a ellos.</p>
+    <div class="chips" id="propChips">
+      <button class="chip" onclick="toggleChip(this,'prop')">🎯 Sacar mejores notas</button>
+      <button class="chip" onclick="toggleChip(this,'prop')">✅ Aprobar todo</button>
+      <button class="chip" onclick="toggleChip(this,'prop')">🏆 Sacar un 10</button>
+      <button class="chip" onclick="toggleChip(this,'prop')">📋 Organizarme mejor</button>
+      <button class="chip" onclick="toggleChip(this,'prop')">⏱️ Estudiar menos tiempo</button>
+      <button class="chip" onclick="toggleChip(this,'prop')">📚 Prepararme para selectividad</button>
+    </div>
+    <button class="main-btn" id="btnProp" onclick="goTo('s-1')" disabled>Continuar →</button>
+    <button class="back-btn" onclick="goTo('s-auth')">← Atrás</button>
+  </div>
+
+  <!-- ════════════════════════════
+       2. ONBOARDING PASO 1: CURSO
+  ════════════════════════════ -->
+  <div class="screen" id="s-1">
+    <div class="progress-wrap">
+      <div class="progress-header"><span class="progress-step">Paso 2 de 6 — Tu perfil</span><span class="progress-pct">20%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+    </div>
+    <div class="screen-tag">Personalización</div>
+    <h2 class="screen-title">¿En qué curso estás?</h2>
+    <p class="screen-sub">UpStudy se adapta a tu nivel y temario exacto.</p>
+    <div class="opt-grid three">
+      <button class="opt-btn" onclick="sel(this,'curso')">5º Prim.</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">6º Prim.</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">1º ESO</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">2º ESO</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">3º ESO</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">4º ESO</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">1º Bach.</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">2º Bach.</button>
+      <button class="opt-btn" onclick="sel(this,'curso')">Univ.</button>
+    </div>
+    <button class="main-btn" id="btn1" onclick="goTo('s-2')" disabled>Continuar →</button>
+    <button class="back-btn" onclick="goTo('s-auth')">← Atrás</button>
+  </div>
+
+  <!-- ════════════════════════════
+       3. ONBOARDING PASO 2: MATERIAS
+  ════════════════════════════ -->
+  <div class="screen" id="s-2">
+    <div class="progress-wrap">
+      <div class="progress-header"><span class="progress-step">Paso 3 de 6 — Materias</span><span class="progress-pct">40%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+    </div>
+    <div class="screen-tag">Personalización</div>
+    <h2 class="screen-title">¿Qué materias tienes?</h2>
+    <p class="screen-sub">Selecciona todas las que estudias. Puedes elegir varias.</p>
+    <div class="chips">
+      <button class="chip" onclick="toggleChip(this,'mat')">📐 Matemáticas</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">📖 Lengua</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🇬🇧 Inglés</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🇫🇷 Francés</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🔬 Biología</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">⚗️ Química</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🌍 Geografía</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🏛️ Historia</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🎵 Música</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🎨 Plástica</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">⚽ Ed. Física</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🌿 Cono</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">💻 Tecnología</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🔭 Física</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">🎭 Filosofía</button>
+      <button class="chip" onclick="toggleChip(this,'mat')">📊 Economía</button>
+    </div>
+    <button class="main-btn" id="btn2" onclick="goTo('s-3')" disabled>Continuar →</button>
+    <button class="back-btn" onclick="goTo('s-1')">← Atrás</button>
+  </div>
+
+  <!-- ════════════════════════════
+       4. ONBOARDING PASO 3: NOTA MEDIA
+  ════════════════════════════ -->
+  <div class="screen" id="s-3">
+    <div class="progress-wrap">
+      <div class="progress-header"><span class="progress-step">Paso 4 de 6 — Nivel actual</span><span class="progress-pct">60%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:66%"></div></div>
+    </div>
+    <div class="screen-tag">Diagnóstico</div>
+    <h2 class="screen-title">¿Cuál es tu nota media?</h2>
+    <p class="screen-sub">Sé sincero. UpStudy te ayuda desde donde estás ahora.</p>
+    <div class="nota-grid">
+      <button class="nota-btn" onclick="selNota(this,'1-3')">1-3<div class="nb-label">Suspenso</div></button>
+      <button class="nota-btn" onclick="selNota(this,'4')">4<div class="nb-label">Suficiente</div></button>
+      <button class="nota-btn" onclick="selNota(this,'5-6')">5-6<div class="nb-label">Bien</div></button>
+      <button class="nota-btn" onclick="selNota(this,'7-8')">7-8<div class="nb-label">Notable</div></button>
+      <button class="nota-btn" onclick="selNota(this,'9-10')">9-10<div class="nb-label">Sobresaliente</div></button>
+    </div>
+    <button class="main-btn" id="btn3" onclick="goTo('s-4')" disabled>Continuar →</button>
+    <button class="back-btn" onclick="goTo('s-2')">← Atrás</button>
+  </div>
+
+  <!-- ════════════════════════════
+       5. ONBOARDING PASO 4: OBJETIVO
+  ════════════════════════════ -->
+  <div class="screen" id="s-4">
+    <div class="progress-wrap">
+      <div class="progress-header"><span class="progress-step">Paso 5 de 6 — Tu objetivo</span><span class="progress-pct">80%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:83%"></div></div>
+    </div>
+    <div class="screen-tag">Objetivo</div>
+    <h2 class="screen-title">¿Qué nota quieres sacar?</h2>
+    <p class="screen-sub">UpStudy diseñará tu plan para llegar exactamente ahí.</p>
+    <div class="slider-val" id="sliderVal">8 <span>/ 10</span></div>
+    <input type="range" min="5" max="10" value="8" id="notaSlider" oninput="updateSlider(this)">
+    <div class="slider-labels"><span>Aprobar</span><span>Notable</span><span>10 🎯</span></div>
+    <button class="main-btn" onclick="goTo('s-5')">Continuar →</button>
+    <button class="back-btn" onclick="goTo('s-3')">← Atrás</button>
+  </div>
+
+  <!-- ════════════════════════════
+       6. ONBOARDING PASO 5: TIEMPO
+  ════════════════════════════ -->
+  <div class="screen" id="s-5">
+    <div class="progress-wrap">
+      <div class="progress-header"><span class="progress-step">Paso 6 de 6 — Tu rutina</span><span class="progress-pct">100%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+    <div class="screen-tag">Rutina</div>
+    <h2 class="screen-title">¿Cuánto tiempo tienes al día?</h2>
+    <p class="screen-sub">UpStudy optimizará tu estudio para que uses el mínimo tiempo necesario.</p>
+    <div class="opt-grid three">
+      <button class="opt-btn" onclick="sel(this,'tiempo')">30 min</button>
+      <button class="opt-btn" onclick="sel(this,'tiempo')">1 hora</button>
+      <button class="opt-btn" onclick="sel(this,'tiempo')">1,5 h</button>
+      <button class="opt-btn" onclick="sel(this,'tiempo')">2 horas</button>
+      <button class="opt-btn" onclick="sel(this,'tiempo')">2,5 h</button>
+      <button class="opt-btn" onclick="sel(this,'tiempo')">+3 h</button>
+    </div>
+    <button class="main-btn" id="btn5" onclick="finish()" disabled>¡Empezar ahora! 🚀</button>
+    <button class="back-btn" onclick="goTo('s-4')">← Atrás</button>
+  </div>
+
+  <!-- ════════════════════════════
+       7. PANTALLA FINAL: RESUMEN
+  ════════════════════════════ -->
+  <div class="screen" id="s-final">
+    <div class="final-wrap">
+      <span class="final-emoji">🎓</span>
+      <h2>¡Listo, <span id="finalName"></span>!</h2>
+      <p>Tu perfil está configurado. UpStudy ya sabe cómo llevarte a tu objetivo.</p>
+      <div class="summary-card" id="summaryCard"></div>
+      <button class="main-btn" onclick="window.location.href='app.html'">Entrar a UpStudy Academy →</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  let userData = { nombre:'', email:'', curso:'', materias:[], propositos:[], notaMedia:'', objetivo:'8', tiempo:'' };
+
+  // ── 0. VALIDAR EMAIL ──
+  function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email);
+  }
+
+  // ── 1. COMPROBAR NOMBRE Y EMAIL ──
+  function checkForm() {
+    const nombre = document.getElementById('inputNombre').value.trim();
+    const email = document.getElementById('inputEmail').value.trim();
+    document.getElementById('btnNombre').disabled = nombre.length < 2 || !validEmail(email);
+  }
+
+  // ── 2. GUARDAR DATOS Y IR A PROPÓSITOS ──
+  function startOnboarding() {
+    const nombre = document.getElementById('inputNombre').value.trim();
+    const email = document.getElementById('inputEmail').value.trim();
+    if (nombre.length < 2 || !validEmail(email)) return;
+    userData.nombre = nombre;
+    userData.email = email;
+    goTo('s-propositos');
+  }
+
+  // ── 3. TOGGLE CHIPS GENÉRICO (materias y propósitos) ──
+  function toggleChip(btn, type) {
+    btn.classList.toggle('sel');
+    if (type === 'prop') {
+      userData.propositos = Array.from(document.querySelectorAll('#propChips .chip.sel')).map(c => c.textContent.trim());
+      document.getElementById('btnProp').disabled = userData.propositos.length === 0;
+    } else {
+      userData.materias = Array.from(document.querySelectorAll('.chip:not(#propChips .chip).sel')).map(c => c.textContent.trim());
+      document.getElementById('btn2').disabled = userData.materias.length === 0;
+    }
+  }
+
+  // ── 5. NAVEGACIÓN ENTRE PANTALLAS ──
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    el.classList.add('active');
+    el.style.animation = 'none'; el.offsetHeight; el.style.animation = '';
+  }
+
+  // ── 6. SELECCIONAR OPCIÓN (CURSO, TIEMPO) ──
+  function sel(btn, group) {
+    btn.closest('.opt-grid').querySelectorAll('.opt-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    userData[group] = btn.textContent.trim();
+    const map = { curso:'btn1', tiempo:'btn5' };
+    if (map[group]) document.getElementById(map[group]).disabled = false;
+  }
+
+  // ── 7. SELECCIONAR/DESELECCIONAR MATERIAS ──
+  // (gestionado por toggleChip genérico arriba)
+
+  // ── 8. SELECCIONAR NOTA MEDIA ──
+  function selNota(btn, val) {
+    document.querySelectorAll('.nota-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    userData.notaMedia = val;
+    document.getElementById('btn3').disabled = false;
+  }
+
+  // ── 9. ACTUALIZAR SLIDER DE OBJETIVO ──
+  function updateSlider(input) {
+    const val = input.value;
+    userData.objetivo = val;
+    document.getElementById('sliderVal').innerHTML = `${val} <span>/ 10</span>`;
+    input.style.setProperty('--val', ((val-5)/5*100) + '%');
+  }
+
+  // ── 10. FINALIZAR ONBOARDING Y GUARDAR ──
+  function finish() {
+    localStorage.setItem('upstudy_user', JSON.stringify(userData));
+    document.getElementById('finalName').textContent = userData.nombre || 'crack';
+    document.getElementById('summaryCard').innerHTML = `
+      <div class="sc-row"><span class="sc-key">Nombre</span><span class="sc-val">${userData.nombre}</span></div>
+      <div class="sc-row"><span class="sc-key">Email</span><span class="sc-val">${userData.email}</span></div>
+      <div class="sc-row"><span class="sc-key">Propósitos</span><span class="sc-val">${(userData.propositos||[]).length} seleccionados</span></div>
+      <div class="sc-row"><span class="sc-key">Curso</span><span class="sc-val">${userData.curso}</span></div>
+      <div class="sc-row"><span class="sc-key">Materias</span><span class="sc-val">${userData.materias.length} seleccionadas</span></div>
+      <div class="sc-row"><span class="sc-key">Nota media</span><span class="sc-val">${userData.notaMedia}</span></div>
+      <div class="sc-row"><span class="sc-key">Objetivo</span><span class="sc-val red">${userData.objetivo} / 10 🎯</span></div>
+      <div class="sc-row"><span class="sc-key">Tiempo al día</span><span class="sc-val">${userData.tiempo}</span></div>
+    `;
+    goTo('s-final');
+  }
+
+  updateSlider(document.getElementById('notaSlider'));
+</script>
+</body>
+</html>

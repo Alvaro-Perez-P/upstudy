@@ -1,0 +1,4226 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UpStudy Academy</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080808;
+        --surface: #0d0d0d;
+        --card: #111;
+        --card2: #161616;
+        --red: #e8172e;
+        --red2: #ff2a3d;
+        --red-dim: rgba(232, 23, 46, 0.15);
+        --white: #f0f0f0;
+        --muted: #333;
+        --muted2: #666;
+        --border: #1a1a1a;
+        --border2: #222;
+        --radius: 14px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--white);
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* === 1. LAYOUT PRINCIPAL === */
+      .layout {
+        display: flex;
+        height: 100vh;
+      }
+
+      /* === 2. SIDEBAR LATERAL === */
+      .sidebar {
+        width: 240px;
+        min-width: 240px;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s;
+        overflow: hidden;
+      }
+      .sidebar.collapsed {
+        width: 0;
+        min-width: 0;
+      }
+      .sb-top {
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .sb-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+        white-space: nowrap;
+        margin-bottom: 12px;
+      }
+      .sb-logo span {
+        color: var(--red);
+      }
+      .sb-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: var(--card);
+        border-radius: 10px;
+      }
+      .sb-av {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .sb-uname {
+        font-size: 0.82rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .sb-ucurso {
+        font-size: 0.68rem;
+        color: var(--muted2);
+        white-space: nowrap;
+      }
+
+      /* === 3. NAVEGACIÓN DEL SIDEBAR === */
+      .sb-nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px;
+      }
+      .sb-section {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted2);
+        padding: 12px 10px 6px;
+        white-space: nowrap;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+        white-space: nowrap;
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--muted2);
+        border: none;
+        background: transparent;
+        width: 100%;
+        text-align: left;
+        text-decoration: none;
+      }
+      .nav-item:hover {
+        background: var(--card);
+        color: var(--white);
+      }
+      .nav-item.active {
+        background: rgba(232, 23, 46, 0.1);
+        color: var(--red);
+        border-left: 2px solid var(--red);
+      }
+      .ni-icon {
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      /* === 4. WIDGET DE RACHA === */
+      .streak-widget {
+        margin: 8px;
+        padding: 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(232, 23, 46, 0.15),
+          rgba(232, 23, 46, 0.05)
+        );
+        border: 1px solid rgba(232, 23, 46, 0.2);
+        border-radius: 12px;
+      }
+      .streak-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .streak-fire {
+        font-size: 1.3rem;
+      }
+      .streak-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        color: var(--red);
+        letter-spacing: 1px;
+      }
+      .streak-label {
+        font-size: 0.7rem;
+        color: var(--muted2);
+      }
+      .streak-days {
+        display: flex;
+        gap: 4px;
+      }
+      .s-day {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: var(--card2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.58rem;
+        color: var(--muted2);
+        font-weight: 700;
+      }
+      .s-day.done {
+        background: var(--red);
+        color: white;
+      }
+      .s-day.today {
+        background: rgba(232, 23, 46, 0.3);
+        border: 1px solid var(--red);
+        color: var(--red);
+      }
+      .sb-bottom {
+        border-top: 1px solid var(--border);
+        padding: 8px;
+      }
+
+      /* === 5. ÁREA PRINCIPAL === */
+      .main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* === 6. BARRA SUPERIOR === */
+      .topbar {
+        height: 58px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 20px;
+        flex-shrink: 0;
+        background: var(--bg);
+      }
+      .toggle-sb {
+        background: transparent;
+        border: none;
+        color: var(--muted2);
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 8px;
+        transition: all 0.15s;
+      }
+      .toggle-sb:hover {
+        background: var(--card);
+        color: var(--white);
+      }
+      .topbar-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        flex: 1;
+      }
+      .topbar-title span {
+        color: var(--red);
+      }
+      .mode-row {
+        display: flex;
+        gap: 6px;
+      }
+      .mode-btn {
+        padding: 6px 13px;
+        border-radius: 50px;
+        border: 1px solid var(--border2);
+        background: transparent;
+        color: var(--muted2);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .mode-btn:hover {
+        border-color: var(--red);
+        color: var(--white);
+      }
+      .mode-btn.active {
+        background: var(--red);
+        color: white;
+        border-color: var(--red);
+      }
+
+      /* === 7. PÁGINAS DE CONTENIDO === */
+      .content {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .page {
+        display: none;
+        flex: 1;
+        overflow-y: auto;
+        flex-direction: column;
+      }
+      .page.active {
+        display: flex;
+      }
+
+      /* === 8. PÁGINA DE CHAT === */
+      .chat-page {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .messages-wrap {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+      .welcome-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 20px 30px;
+      }
+      .wb-icon {
+        font-size: 3.5rem;
+        margin-bottom: 16px;
+      }
+      .wb-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        letter-spacing: 2px;
+        margin-bottom: 6px;
+      }
+      .wb-title span {
+        color: var(--red);
+      }
+      .wb-sub {
+        font-size: 0.88rem;
+        color: var(--muted2);
+        margin-bottom: 28px;
+      }
+      .sugg-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        max-width: 520px;
+        width: 100%;
+      }
+      .sugg-btn {
+        padding: 11px 14px;
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 11px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.2s;
+        line-height: 1.4;
+      }
+      .sugg-btn:hover {
+        border-color: var(--red);
+        background: var(--card2);
+      }
+      .messages-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-width: 740px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .bubble {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .bubble.user {
+        flex-direction: row-reverse;
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .b-av {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
+      .b-av.bot {
+        background: linear-gradient(135deg, #a0101f, var(--red));
+      }
+      .b-av.user {
+        background: var(--card2);
+        border: 1px solid var(--border2);
+      }
+      .b-msg {
+        max-width: 74%;
+        padding: 11px 15px;
+        border-radius: 14px;
+        font-size: 0.87rem;
+        line-height: 1.65;
+      }
+      .bubble.bot .b-msg {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-top-left-radius: 3px;
+      }
+      .bubble.user .b-msg {
+        background: var(--red);
+        border-top-right-radius: 3px;
+      }
+      .b-msg strong {
+        color: #ffd93d;
+      }
+      .typing-dots {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        padding: 2px 0;
+      }
+      .td {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--red);
+        animation: tdB 1.2s infinite;
+      }
+      .td:nth-child(2) {
+        animation-delay: 0.2s;
+        background: #ff6b35;
+      }
+      .td:nth-child(3) {
+        animation-delay: 0.4s;
+        background: #ffd93d;
+      }
+      @keyframes tdB {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-5px);
+        }
+      }
+      .input-dock {
+        padding: 14px 20px 18px;
+        flex-shrink: 0;
+        border-top: 1px solid var(--border);
+      }
+      .input-box {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 16px;
+        padding: 12px 14px;
+        transition: border-color 0.2s;
+        max-width: 740px;
+        margin: 0 auto;
+      }
+      .input-box:focus-within {
+        border-color: var(--red);
+      }
+      textarea {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.88rem;
+        resize: none;
+        max-height: 100px;
+        min-height: 22px;
+        line-height: 1.5;
+      }
+      textarea::placeholder {
+        color: var(--muted2);
+      }
+      textarea,
+      input {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      .send-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: none;
+        background: var(--red);
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        flex-shrink: 0;
+        font-size: 1rem;
+      }
+      .send-btn:hover {
+        background: var(--red2);
+        transform: scale(1.06);
+      }
+      .send-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .input-meta {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 2px 0;
+        font-size: 0.68rem;
+        color: var(--muted2);
+        max-width: 740px;
+        margin: 0 auto;
+      }
+
+      /* === 9. PÁGINA DE INICIO === */
+      .inicio-page {
+        padding: 32px;
+      }
+      .inicio-greeting {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+      }
+      .inicio-greeting span {
+        color: var(--red);
+      }
+      .inicio-sub {
+        font-size: 0.88rem;
+        color: var(--muted2);
+        margin-bottom: 32px;
+      }
+      .widgets-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .widget {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px 20px;
+        transition: border-color 0.2s;
+      }
+      .widget.red {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .w-icon {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+      .w-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted2);
+        margin-bottom: 4px;
+      }
+      .widget.red .w-label {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .w-val {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.2rem;
+        letter-spacing: 1px;
+        color: var(--red);
+      }
+      .widget.red .w-val {
+        color: white;
+      }
+      .w-sub {
+        font-size: 0.75rem;
+        color: var(--muted2);
+        margin-top: 2px;
+      }
+      .widget.red .w-sub {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .qa-btn {
+        padding: 16px 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.2s;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .qa-btn:hover {
+        border-color: var(--red);
+        background: rgba(232, 23, 46, 0.05);
+      }
+      .qa-btn .qa-icon {
+        font-size: 1.5rem;
+      }
+
+      /* === 10. PÁGINA DE CALENDARIO === */
+      .cal-page {
+        padding: 28px;
+      }
+      .cal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .cal-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+      }
+      .cal-nav {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .cal-nav button {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--white);
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+      .cal-nav button:hover {
+        border-color: var(--red);
+      }
+      .cal-month {
+        font-family: "Syne", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+      }
+      .cal-day-header {
+        text-align: center;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--muted2);
+        letter-spacing: 1px;
+        padding: 8px 0;
+        text-transform: uppercase;
+      }
+      .cal-day {
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.15s;
+        position: relative;
+        border: 1px solid transparent;
+      }
+      .cal-day:hover {
+        background: var(--card);
+        border-color: var(--border2);
+      }
+      .cal-day.today {
+        background: rgba(232, 23, 46, 0.15);
+        border-color: var(--red);
+        color: var(--red);
+        font-weight: 800;
+      }
+      .cal-day.has-event::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--red);
+      }
+      .cal-day.empty {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .cal-sidebar {
+        margin-top: 20px;
+      }
+      .cal-sidebar h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: var(--muted2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .event-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        margin-bottom: 8px;
+      }
+      .event-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .event-dot.exam {
+        background: var(--red);
+      }
+      .event-dot.note {
+        background: #ffd93d;
+      }
+      .event-info {
+        flex: 1;
+      }
+      .event-title {
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+      .event-date {
+        font-size: 0.72rem;
+        color: var(--muted2);
+      }
+      .add-event-btn {
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: 1px dashed var(--border2);
+        border-radius: 11px;
+        color: var(--muted2);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 8px;
+      }
+      .add-event-btn:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      /* === 11. PÁGINA DE ANOTACIONES === */
+      .notes-page {
+        padding: 28px;
+      }
+      .notes-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+      }
+      .new-note-box {
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+      .new-note-box input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--white);
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .new-note-box input::placeholder {
+        color: var(--muted2);
+      }
+      .new-note-box textarea {
+        width: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        resize: none;
+        height: 60px;
+        line-height: 1.6;
+      }
+      .new-note-box textarea::placeholder {
+        color: var(--muted2);
+      }
+      textarea,
+      input {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      .note-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .note-tag-btn {
+        padding: 5px 12px;
+        border-radius: 50px;
+        border: 1px solid var(--border2);
+        background: transparent;
+        color: var(--muted2);
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .note-tag-btn:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .note-save-btn {
+        margin-left: auto;
+        padding: 6px 16px;
+        background: var(--red);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .notes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .note-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 18px;
+      }
+      .note-card h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .note-card p {
+        font-size: 0.78rem;
+        color: var(--muted2);
+        line-height: 1.6;
+      }
+      .note-card-date {
+        font-size: 0.65rem;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+
+      /* === 12. PÁGINA DE PRODUCTIVIDAD === */
+      .prod-page {
+        padding: 28px;
+      }
+      .prod-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 6px;
+      }
+      .prod-sub {
+        font-size: 0.85rem;
+        color: var(--muted2);
+        margin-bottom: 28px;
+      }
+      .tecnicas-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .tecnica-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .tecnica-card:hover {
+        border-color: var(--red);
+        transform: translateY(-3px);
+      }
+      .tec-icon {
+        font-size: 2rem;
+        margin-bottom: 12px;
+      }
+      .tec-name {
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .tec-desc {
+        font-size: 0.8rem;
+        color: var(--muted2);
+        line-height: 1.6;
+      }
+      .tec-tag {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 50px;
+        background: rgba(232, 23, 46, 0.15);
+        color: var(--red);
+      }
+
+      /* === 13. PÁGINA DE PLANES === */
+      .planes-page {
+        padding: 28px;
+      }
+      .planes-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 24px;
+      }
+
+      /* === 14. PÁGINA DE RUTINAS === */
+      .rutinas-page {
+        padding: 28px;
+      }
+      .rutinas-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+      }
+      .rutina-form {
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .rf-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted2);
+        margin-bottom: 8px;
+      }
+      .rf-input {
+        width: 100%;
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        outline: none;
+        margin-bottom: 14px;
+      }
+      .rf-input:focus {
+        border-color: var(--red);
+      }
+      .rf-time-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .rf-add-btn {
+        width: 100%;
+        padding: 11px;
+        background: var(--red);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: "Syne", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .rutinas-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .rutina-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .ri-icon {
+        font-size: 1.5rem;
+      }
+      .ri-info {
+        flex: 1;
+      }
+      .ri-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+      .ri-time {
+        font-size: 0.72rem;
+        color: var(--muted2);
+      }
+      .ri-delete {
+        background: transparent;
+        border: none;
+        color: var(--muted2);
+        cursor: pointer;
+        font-size: 1rem;
+        transition: color 0.2s;
+      }
+      .ri-delete:hover {
+        color: var(--red);
+      }
+
+      /* === 15. PÁGINA DE EXAMEN IA === */
+
+      /* === 16. PÁGINA DE MÚSICA === */
+      .music-page {
+        padding: 28px;
+      }
+      .music-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 6px;
+      }
+      .music-sub {
+        font-size: 0.85rem;
+        color: var(--muted2);
+        margin-bottom: 24px;
+      }
+      .music-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .music-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+        cursor: pointer;
+        transition: all 0.25s;
+        position: relative;
+        overflow: hidden;
+      }
+      .music-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--mc-color, rgba(232, 23, 46, 0.08));
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .music-card:hover::before {
+        opacity: 1;
+      }
+      .music-card.playing {
+        border-color: var(--mc-border, var(--red));
+      }
+      .music-card.playing::before {
+        opacity: 1;
+      }
+      .mc-icon {
+        font-size: 2.5rem;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .mc-name {
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .mc-desc {
+        font-size: 0.78rem;
+        color: var(--muted2);
+        line-height: 1.5;
+        margin-bottom: 14px;
+      }
+      .mc-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        font-size: 0.6rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted2);
+      }
+      .mc-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 50px;
+        border: 1px solid var(--border2);
+        background: var(--card2);
+        color: var(--white);
+        font-family: "Syne", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        width: fit-content;
+        position: relative;
+        z-index: 1;
+      }
+      .mc-btn:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .music-card.playing .mc-btn {
+        background: var(--red);
+        color: white;
+        border-color: var(--red);
+      }
+      .now-playing {
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 16px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+      }
+      .now-playing.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .np-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+        animation: spin 4s linear infinite;
+      }
+      .np-icon.paused {
+        animation-play-state: paused;
+      }
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .np-info {
+        flex: 1;
+      }
+      .np-name {
+        font-family: "Syne", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 800;
+        margin-bottom: 2px;
+      }
+      .np-status {
+        font-size: 0.72rem;
+        color: var(--muted2);
+      }
+      .np-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .vol-icon {
+        font-size: 1rem;
+      }
+      input[type="range"].vol {
+        width: 80px;
+        -webkit-appearance: none;
+        height: 3px;
+        border-radius: 10px;
+        background: linear-gradient(
+          to right,
+          var(--red) var(--vol, 70%),
+          var(--border2) var(--vol, 70%)
+        );
+        outline: none;
+        cursor: pointer;
+      }
+      input[type="range"].vol::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--red);
+        cursor: pointer;
+      }
+      .focus-timer {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .timer-left h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .timer-left p {
+        font-size: 0.75rem;
+        color: var(--muted2);
+      }
+      .timer-display {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.5rem;
+        color: var(--red);
+        letter-spacing: 3px;
+      }
+      .timer-btns {
+        display: flex;
+        gap: 8px;
+      }
+      .timer-btn {
+        padding: 8px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border2);
+        background: transparent;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .timer-btn:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .timer-btn.go {
+        background: var(--red);
+        border-color: var(--red);
+        color: white;
+      }
+
+      /* === 17. MODAL AÑADIR EVENTO === */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 200;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 20px;
+        padding: 28px;
+        width: 100%;
+        max-width: 440px;
+        animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .modal h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .modal input,
+      .modal select {
+        width: 100%;
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        outline: none;
+        margin-bottom: 12px;
+      }
+      .modal input:focus,
+      .modal select:focus {
+        border-color: var(--red);
+      }
+      .modal select option {
+        background: var(--card2);
+      }
+      .modal-btns {
+        display: flex;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .modal-cancel {
+        flex: 1;
+        padding: 11px;
+        background: transparent;
+        border: 1px solid var(--border2);
+        border-radius: 10px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        cursor: pointer;
+      }
+      .modal-confirm {
+        flex: 1;
+        padding: 11px;
+        background: var(--red);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #222;
+        border-radius: 10px;
+      }
+
+      @media (max-width: 700px) {
+        .sidebar {
+          display: none;
+        }
+        .mode-row {
+          display: none;
+        }
+        .widgets-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .quick-actions {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .notes-grid {
+          grid-template-columns: 1fr;
+        }
+        .tecnicas-grid {
+          grid-template-columns: 1fr;
+        }
+        .music-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <!-- ═══════════════════════════
+       1. SIDEBAR LATERAL
+  ═══════════════════════════ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sb-top">
+          <div class="sb-logo">Up<span>Study</span></div>
+          <div class="sb-user">
+            <div class="sb-av" id="sbAv">IS</div>
+            <div>
+              <div class="sb-uname" id="sbName">Ismael</div>
+              <div class="sb-ucurso" id="sbCurso">Plan Gratuito</div>
+            </div>
+          </div>
+        </div>
+        <nav class="sb-nav">
+          <div class="sb-section">Principal</div>
+          <button class="nav-item active" onclick="showPage('inicio', this)">
+            <span class="ni-icon">🏠</span> Inicio
+          </button>
+          <button class="nav-item" onclick="showPage('chat', this)">
+            <span class="ni-icon">🤖</span> Chat IA
+          </button>
+          <button
+            class="nav-item"
+            onclick="window.location.href = 'index.html'"
+          >
+            <span class="ni-icon">🌐</span> Web
+          </button>
+          <button class="nav-item" onclick="showPage('planes', this)">
+            <span class="ni-icon">💎</span> Ver planes
+          </button>
+
+          <div class="sb-section">Estudio</div>
+          <button class="nav-item" onclick="showPage('calendario', this)">
+            <span class="ni-icon">📅</span> Calendario
+          </button>
+          <button class="nav-item" onclick="showPage('anotaciones', this)">
+            <span class="ni-icon">📌</span> Anotaciones
+          </button>
+          <button class="nav-item" onclick="showPage('rachas', this)">
+            <span class="ni-icon">🔥</span> Rachas
+          </button>
+          <button class="nav-item" onclick="showPage('rutinas', this)">
+            <span class="ni-icon">📋</span> Rutinas
+          </button>
+          <button class="nav-item" onclick="showPage('examen', this)">
+            <span class="ni-icon">📝</span> Examen IA
+          </button>
+          <button class="nav-item" onclick="showPage('laboratorio', this)">
+            <span class="ni-icon">🔬</span> Laboratorio
+          </button>
+
+          <div class="sb-section">Productividad</div>
+          <button class="nav-item" onclick="showPage('deepwork', this)">
+            <span class="ni-icon">🧠</span> Deep Work
+          </button>
+          <button class="nav-item" onclick="showPage('musica', this)">
+            <span class="ni-icon">🎵</span> Música
+          </button>
+          <button class="nav-item" onclick="showPage('productividad', this)">
+            <span class="ni-icon">📖</span> Guía productividad
+          </button>
+          <button class="nav-item" onclick="showPage('ocio', this)">
+            <span class="ni-icon">🎮</span> Ocio
+          </button>
+
+          <div class="sb-section">Mis materias</div>
+          <div id="materiasNav"></div>
+
+          <div class="sb-section">Chats recientes</div>
+          <div id="recentChats"></div>
+
+          <div class="sb-section">Staff</div>
+          <button class="nav-item" onclick="void 0">
+            <span class="ni-icon">👑</span> Staff
+          </button>
+
+          <div class="sb-section">Cuenta</div>
+          <button class="nav-item" onclick="showPage('config', this)">
+            <span class="ni-icon">⚙️</span> Configuración
+          </button>
+          <button class="nav-item" onclick="cerrarSesion()">
+            <span class="ni-icon">🚪</span> Cerrar sesión
+          </button>
+        </nav>
+        <div class="streak-widget">
+          <div class="streak-top">
+            <span class="streak-fire">🔥</span
+            ><span class="streak-num" id="streakNum">1</span
+            ><span class="streak-label">días de racha</span>
+          </div>
+          <div class="streak-days" id="streakDays"></div>
+        </div>
+        <div class="sb-bottom"></div>
+      </aside>
+
+      <!-- ═══════════════════════════
+       2. ÁREA PRINCIPAL
+  ═══════════════════════════ -->
+      <main class="main">
+        <div class="topbar">
+          <button
+            class="toggle-sb"
+            onclick="
+              document.getElementById('sidebar').classList.toggle('collapsed')
+            "
+          >
+            ☰
+          </button>
+          <div class="topbar-title">UpStudy <span>Academy</span></div>
+          <div class="mode-row" id="modeRow">
+            <button
+              class="mode-btn active"
+              data-mode="explicar"
+              onclick="setMode(this)"
+            >
+              💡 Explicar
+            </button>
+            <button
+              class="mode-btn"
+              data-mode="corregir"
+              onclick="setMode(this)"
+            >
+              ✏️ Corregir
+            </button>
+            <button class="mode-btn" data-mode="examen" onclick="setMode(this)">
+              📝 Examen
+            </button>
+            <button
+              class="mode-btn"
+              data-mode="resumir"
+              onclick="setMode(this)"
+            >
+              📚 Resumir
+            </button>
+          </div>
+        </div>
+        <div class="content">
+          <!-- ═══════════════════════════
+           3. PÁGINA: INICIO
+      ═══════════════════════════ -->
+          <div class="page active" id="page-inicio">
+            <div class="inicio-page">
+              <div class="inicio-greeting">
+                ¡Hola, <span id="greetName">Ismael</span>! 👋
+              </div>
+              <div class="inicio-sub">Listo para sacar un 10 hoy</div>
+              <div class="widgets-grid">
+                <div class="widget red">
+                  <div class="w-icon">🔥</div>
+                  <div class="w-label">Racha actual</div>
+                  <div class="w-val" id="wStreak">1</div>
+                  <div class="w-sub">días seguidos</div>
+                </div>
+                <div class="widget">
+                  <div class="w-icon">💬</div>
+                  <div class="w-label">Preguntas hoy</div>
+                  <div class="w-val" id="wQuestions">0</div>
+                  <div class="w-sub">de 10 disponibles</div>
+                </div>
+                <div class="widget">
+                  <div class="w-icon">📅</div>
+                  <div class="w-label">Próximo examen</div>
+                  <div class="w-val" id="wExam">—</div>
+                  <div class="w-sub" id="wExamSub">Sin exámenes</div>
+                </div>
+              </div>
+              <div class="quick-actions">
+                <button class="qa-btn" onclick="showPage('chat', null)">
+                  <span class="qa-icon">🤖</span> Chat IA
+                </button>
+                <button class="qa-btn" onclick="showPage('examen', null)">
+                  <span class="qa-icon">📝</span> Hacer examen
+                </button>
+                <button class="qa-btn" onclick="showPage('musica', null)">
+                  <span class="qa-icon">🎵</span> Música
+                </button>
+                <button
+                  class="qa-btn"
+                  onclick="showPage('productividad', null)"
+                >
+                  <span class="qa-icon">📖</span> Productividad
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           4. PÁGINA: CHAT IA
+      ═══════════════════════════ -->
+          <div class="page" id="page-chat">
+            <div class="chat-page">
+              <div class="messages-wrap" id="messagesWrap">
+                <div class="welcome-block" id="welcomeBlock">
+                  <div class="wb-icon">🎓</div>
+                  <h2 class="wb-title">Chat <span>UpStudy</span></h2>
+                  <p class="wb-sub">Pregúntame lo que necesites</p>
+                  <div class="sugg-grid">
+                    <button class="sugg-btn" onclick="useSugg(this)">
+                      💡 ¿Cómo se resuelven ecuaciones?
+                    </button>
+                    <button class="sugg-btn" onclick="useSugg(this)">
+                      🔬 Explícame la fotosíntesis
+                    </button>
+                    <button class="sugg-btn" onclick="useSugg(this)">
+                      📖 ¿Qué fue la Revolución Francesa?
+                    </button>
+                    <button class="sugg-btn" onclick="useSugg(this)">
+                      📝 Ponme un examen de historia
+                    </button>
+                  </div>
+                </div>
+                <div
+                  id="noKeyWarning"
+                  style="
+                    display: none;
+                    background: rgba(232, 23, 46, 0.1);
+                    border: 1px solid rgba(232, 23, 46, 0.3);
+                    border-radius: 12px;
+                    padding: 14px 18px;
+                    margin: 0 20px 0;
+                    font-size: 0.83rem;
+                    color: var(--white);
+                    line-height: 1.6;
+                  "
+                >
+                  ⚠️ <strong>Falta tu API Key de Groq.</strong> Ve a
+                  <button
+                    onclick="showPage('config', null)"
+                    style="
+                      background: none;
+                      border: none;
+                      color: var(--red);
+                      font-weight: 700;
+                      cursor: pointer;
+                      font-size: 0.83rem;
+                    "
+                  >
+                    ⚙️ Configuración
+                  </button>
+                  e introduce tu key para activar la IA.
+                </div>
+                <div class="messages-list" id="messagesList"></div>
+              </div>
+              <div class="input-dock">
+                <div class="input-box">
+                  <textarea
+                    id="chatInput"
+                    placeholder="Escribe tu pregunta..."
+                    rows="1"
+                    onkeydown="handleKey(event)"
+                    oninput="autoResize(this)"
+                  ></textarea>
+                  <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                    ➤
+                  </button>
+                </div>
+                <div class="input-meta">
+                  <span id="qCount">10 preguntas restantes hoy</span
+                  ><span>UpStudy · Llama 3.1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           5. PÁGINA: CALENDARIO
+      ═══════════════════════════ -->
+          <div class="page" id="page-calendario">
+            <div class="cal-page">
+              <div class="cal-header">
+                <h2 class="cal-title">CALENDARIO</h2>
+                <div class="cal-nav">
+                  <button onclick="changeMonth(-1)">←</button>
+                  <span class="cal-month" id="calMonth"></span>
+                  <button onclick="changeMonth(1)">→</button>
+                </div>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div class="cal-sidebar">
+                <h3>Eventos del mes</h3>
+                <div id="eventsList"></div>
+                <button class="add-event-btn" onclick="openAddEvent()">
+                  + Añadir examen o evento
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           6. PÁGINA: ANOTACIONES
+      ═══════════════════════════ -->
+          <div class="page" id="page-anotaciones">
+            <div class="notes-page">
+              <h2 class="notes-title">ANOTACIONES</h2>
+              <div class="new-note-box">
+                <input
+                  type="text"
+                  id="noteTitle"
+                  placeholder="Título de la nota..."
+                />
+                <textarea
+                  id="noteContent"
+                  placeholder="Escribe tu nota aquí..."
+                ></textarea>
+                <div class="note-actions">
+                  <button class="note-tag-btn" onclick="tagNote('📐 Mates')">
+                    📐 Mates
+                  </button>
+                  <button class="note-tag-btn" onclick="tagNote('📖 Lengua')">
+                    📖 Lengua
+                  </button>
+                  <button class="note-tag-btn" onclick="tagNote('🔬 Ciencias')">
+                    🔬 Ciencias
+                  </button>
+                  <button
+                    class="note-tag-btn"
+                    onclick="tagNote('⭐ Importante')"
+                  >
+                    ⭐ Importante
+                  </button>
+                  <button class="note-save-btn" onclick="saveNote()">
+                    Guardar
+                  </button>
+                </div>
+              </div>
+              <div class="notes-grid" id="notesGrid"></div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           7. PÁGINA: RACHAS
+      ═══════════════════════════ -->
+          <div class="page" id="page-rachas">
+            <div class="inicio-page">
+              <h2
+                style="
+                  font-family: &quot;Bebas Neue&quot;, sans-serif;
+                  font-size: 1.8rem;
+                  letter-spacing: 2px;
+                  margin-bottom: 20px;
+                "
+              >
+                🔥 RACHAS
+              </h2>
+              <div class="widgets-grid">
+                <div class="widget red">
+                  <div class="w-icon">🔥</div>
+                  <div class="w-label">Racha actual</div>
+                  <div class="w-val" id="rachaActual">1</div>
+                  <div class="w-sub">días seguidos</div>
+                </div>
+                <div class="widget">
+                  <div class="w-icon">🏆</div>
+                  <div class="w-label">Mejor racha</div>
+                  <div class="w-val" id="rachaMejor">1</div>
+                  <div class="w-sub">días</div>
+                </div>
+                <div class="widget">
+                  <div class="w-icon">📊</div>
+                  <div class="w-label">Total días</div>
+                  <div class="w-val" id="rachaTotal">1</div>
+                  <div class="w-sub">días de uso</div>
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--card);
+                  border: 1px solid var(--border);
+                  border-radius: 16px;
+                  padding: 24px;
+                  margin-top: 14px;
+                "
+              >
+                <h3
+                  style="
+                    font-family: &quot;Syne&quot;, sans-serif;
+                    font-size: 0.9rem;
+                    font-weight: 800;
+                    margin-bottom: 16px;
+                    color: var(--muted2);
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                  "
+                >
+                  Últimos 30 días
+                </h3>
+                <div
+                  id="rachaCalendar"
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(10, 1fr);
+                    gap: 5px;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           8. PÁGINA: RUTINAS
+      ═══════════════════════════ -->
+          <div class="page" id="page-rutinas">
+            <div class="rutinas-page">
+              <h2 class="rutinas-title">📋 RUTINAS</h2>
+              <p
+                style="
+                  font-size: 0.85rem;
+                  color: var(--muted2);
+                  margin-bottom: 20px;
+                "
+              >
+                Añade tus horarios y la IA te generará una rutina de estudio
+                personalizada.
+              </p>
+
+              <!-- Bloque: Añadir horario -->
+              <div class="rutina-form" style="margin-bottom: 20px">
+                <div class="rf-label">Nombre del bloque</div>
+                <input
+                  type="text"
+                  class="rf-input"
+                  id="rutinaName"
+                  placeholder="Ej: Estudio de tarde"
+                />
+                <div class="rf-label">Horario</div>
+                <div class="rf-time-row">
+                  <input
+                    type="time"
+                    class="rf-input"
+                    id="rutinaStart"
+                    style="margin: 0"
+                    value="16:00"
+                  />
+                  <input
+                    type="time"
+                    class="rf-input"
+                    id="rutinaEnd"
+                    style="margin: 0"
+                    value="18:00"
+                  />
+                </div>
+                <div class="rf-label" style="margin-top: 12px">
+                  Materia / Actividad
+                </div>
+                <input
+                  type="text"
+                  class="rf-input"
+                  id="rutinaMateria"
+                  placeholder="Ej: Matemáticas, Inglés, Fútbol sala..."
+                />
+                <div style="display: flex; gap: 10px; margin-top: 12px">
+                  <button
+                    class="rf-add-btn"
+                    style="flex: 1; margin: 0"
+                    onclick="addRutina()"
+                  >
+                    + Añadir bloque
+                  </button>
+                  <button
+                    class="rf-add-btn"
+                    style="
+                      flex: 1;
+                      margin: 0;
+                      background: transparent;
+                      border: 1px solid var(--red);
+                      color: var(--red);
+                    "
+                    onclick="generarRutinaIA()"
+                  >
+                    🤖 Generar con IA
+                  </button>
+                </div>
+              </div>
+
+              <div class="rutinas-list" id="rutinasList"></div>
+
+              <!-- Resultado IA -->
+              <div
+                id="rutinaIAResult"
+                style="
+                  display: none;
+                  background: var(--card);
+                  border: 1px solid rgba(232, 23, 46, 0.3);
+                  border-radius: 16px;
+                  padding: 20px;
+                  margin-top: 16px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    color: var(--red);
+                    margin-bottom: 12px;
+                  "
+                >
+                  🤖 Rutina generada por IA
+                </div>
+                <div
+                  id="rutinaIAText"
+                  style="
+                    font-size: 0.85rem;
+                    line-height: 1.8;
+                    color: var(--white);
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           9. PÁGINA: EXAMEN IA
+      ═══════════════════════════ -->
+          <div class="page" id="page-examen">
+            <div class="chat-page">
+              <div class="messages-wrap" id="examWrap">
+                <div class="welcome-block">
+                  <div class="wb-icon">📝</div>
+                  <h2 class="wb-title">Examen <span>IA</span></h2>
+                  <p class="wb-sub">
+                    Dime el tema y te hago un examen personalizado
+                  </p>
+                  <div class="sugg-grid">
+                    <button class="sugg-btn" onclick="useExamSugg(this)">
+                      📐 Examen de ecuaciones
+                    </button>
+                    <button class="sugg-btn" onclick="useExamSugg(this)">
+                      🔬 Examen de la célula
+                    </button>
+                    <button class="sugg-btn" onclick="useExamSugg(this)">
+                      🏛️ Examen de historia medieval
+                    </button>
+                    <button class="sugg-btn" onclick="useExamSugg(this)">
+                      🇬🇧 Examen de inglés B1
+                    </button>
+                  </div>
+                </div>
+                <div class="messages-list" id="examList"></div>
+              </div>
+              <div class="input-dock">
+                <div class="input-box">
+                  <textarea
+                    id="examInput"
+                    placeholder="¿Sobre qué tema quieres el examen?"
+                    rows="1"
+                    onkeydown="handleExamKey(event)"
+                    oninput="autoResize(this)"
+                  ></textarea>
+                  <button class="send-btn" onclick="sendExam()">➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           10. PÁGINA: MÚSICA
+      ═══════════════════════════ -->
+          <div class="page" id="page-musica">
+            <div class="music-page">
+              <h2 class="music-title">🎵 MÚSICA PARA ESTUDIAR</h2>
+              <p class="music-sub">
+                Música real de YouTube para concentrarte al máximo. 🎧 Mejor con
+                auriculares.
+              </p>
+
+              <!-- Now Playing bar -->
+              <div
+                class="now-playing hidden"
+                id="nowPlaying"
+                style="margin-bottom: 20px"
+              >
+                <div class="np-icon" id="npIcon">🎵</div>
+                <div class="np-info">
+                  <div class="np-name" id="npName">—</div>
+                  <div class="np-status" id="npStatus">Reproduciendo...</div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    flex-shrink: 0;
+                  "
+                >
+                  <span style="font-size: 0.8rem">🔈</span>
+                  <input
+                    type="range"
+                    class="vol"
+                    min="0"
+                    max="100"
+                    value="70"
+                    id="volSlider"
+                    oninput="setVolume(this)"
+                    style="--vol: 70%; width: 80px"
+                  />
+                  <span style="font-size: 0.8rem">🔊</span>
+                  <button
+                    onclick="stopMusic()"
+                    style="
+                      background: transparent;
+                      border: 1px solid var(--border);
+                      color: var(--muted2);
+                      border-radius: 8px;
+                      padding: 6px 12px;
+                      cursor: pointer;
+                      font-size: 0.78rem;
+                    "
+                  >
+                    ⏹
+                  </button>
+                </div>
+              </div>
+
+              <div class="music-grid">
+                <div
+                  class="music-card"
+                  id="card-mozart"
+                  style="
+                    --mc-color: rgba(255, 217, 61, 0.08);
+                    --mc-border: #ffd93d;
+                  "
+                >
+                  <div class="mc-badge">Clásica</div>
+                  <span class="mc-icon">🎼</span>
+                  <div class="mc-name">Mozart</div>
+                  <div class="mc-desc">
+                    Música clásica generada en tiempo real: melodías de Mozart y
+                    piano suave para activar el cerebro.
+                  </div>
+                  <button
+                    class="mc-btn"
+                    id="btn-mozart"
+                    onclick="playSound('mozart')"
+                  >
+                    ▶ Reproducir
+                  </button>
+                </div>
+                <div
+                  class="music-card"
+                  id="card-bosque"
+                  style="
+                    --mc-color: rgba(107, 203, 119, 0.08);
+                    --mc-border: #6bcb77;
+                  "
+                >
+                  <div class="mc-badge">Naturaleza</div>
+                  <span class="mc-icon">🌲</span>
+                  <div class="mc-name">Bosque tranquilo</div>
+                  <div class="mc-desc">
+                    Viento suave, pájaros y arroyo generados con síntesis de
+                    audio. Naturaleza inmersiva.
+                  </div>
+                  <button
+                    class="mc-btn"
+                    id="btn-bosque"
+                    onclick="playSound('bosque')"
+                  >
+                    ▶ Reproducir
+                  </button>
+                </div>
+                <div
+                  class="music-card"
+                  id="card-chimenea"
+                  style="
+                    --mc-color: rgba(255, 107, 53, 0.08);
+                    --mc-border: #ff6b35;
+                  "
+                >
+                  <div class="mc-badge">Relajante</div>
+                  <span class="mc-icon">🔥</span>
+                  <div class="mc-name">Chimenea</div>
+                  <div class="mc-desc">
+                    Fuego crepitando con graves cálidos. Ruido marrón que
+                    envuelve y relaja sin distraer.
+                  </div>
+                  <button
+                    class="mc-btn"
+                    id="btn-chimenea"
+                    onclick="playSound('chimenea')"
+                  >
+                    ▶ Reproducir
+                  </button>
+                </div>
+                <div
+                  class="music-card"
+                  id="card-alfa"
+                  style="
+                    --mc-color: rgba(139, 92, 246, 0.08);
+                    --mc-border: #8b5cf6;
+                  "
+                >
+                  <div class="mc-badge">Binaural</div>
+                  <span class="mc-icon">🧠</span>
+                  <div class="mc-name">Ondas Alfa</div>
+                  <div class="mc-desc">
+                    Frecuencias binaurales 100Hz + 110Hz = 10Hz alfa. Máxima
+                    concentración. 🎧 Auriculares necesarios.
+                  </div>
+                  <button
+                    class="mc-btn"
+                    id="btn-alfa"
+                    onclick="playSound('alfa')"
+                  >
+                    ▶ Reproducir
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pomodoro -->
+              <div class="focus-timer" style="margin-top: 16px">
+                <div class="timer-left">
+                  <h3>⏱️ Temporizador Pomodoro</h3>
+                  <p>Estudia con la música y descansa al acabar</p>
+                </div>
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                <div class="timer-btns">
+                  <button class="timer-btn" onclick="setTimer(25)">
+                    25 min
+                  </button>
+                  <button class="timer-btn" onclick="setTimer(45)">
+                    45 min
+                  </button>
+                  <button
+                    class="timer-btn go"
+                    id="timerStartBtn"
+                    onclick="toggleTimer()"
+                  >
+                    ▶ Iniciar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           11. PÁGINA: PRODUCTIVIDAD
+      ═══════════════════════════ -->
+          <div class="page" id="page-productividad">
+            <div class="prod-page">
+              <h2 class="prod-title">GUÍA DE PRODUCTIVIDAD</h2>
+              <p class="prod-sub">
+                Las técnicas que usan los mejores estudiantes del mundo 🧠
+              </p>
+              <div class="tecnicas-grid">
+                <div class="tecnica-card" onclick="showTecnica('pomodoro')">
+                  <div class="tec-icon">🍅</div>
+                  <div class="tec-name">Técnica Pomodoro</div>
+                  <div class="tec-desc">
+                    Estudia 25 minutos, descansa 5. El método más efectivo para
+                    mantener la concentración.
+                  </div>
+                  <span class="tec-tag">Concentración</span>
+                </div>
+                <div class="tecnica-card" onclick="showTecnica('feynman')">
+                  <div class="tec-icon">🧠</div>
+                  <div class="tec-name">Método Feynman</div>
+                  <div class="tec-desc">
+                    Explica el concepto como si se lo enseñaras a un niño de 5
+                    años. Si no puedes, no lo entiendes.
+                  </div>
+                  <span class="tec-tag">Comprensión</span>
+                </div>
+                <div class="tecnica-card" onclick="showTecnica('recall')">
+                  <div class="tec-icon">🔁</div>
+                  <div class="tec-name">Active Recall</div>
+                  <div class="tec-desc">
+                    Cierra el libro e intenta recordar. Obliga a tu cerebro a
+                    trabajar y memoriza 3x más.
+                  </div>
+                  <span class="tec-tag">Memoria</span>
+                </div>
+                <div class="tecnica-card" onclick="showTecnica('cornell')">
+                  <div class="tec-icon">📓</div>
+                  <div class="tec-name">Notas Cornell</div>
+                  <div class="tec-desc">
+                    Divide la hoja en 3 zonas: notas, palabras clave y resumen.
+                    El sistema más efectivo.
+                  </div>
+                  <span class="tec-tag">Organización</span>
+                </div>
+                <div class="tecnica-card" onclick="showTecnica('espaciada')">
+                  <div class="tec-icon">📅</div>
+                  <div class="tec-name">Repetición Espaciada</div>
+                  <div class="tec-desc">
+                    Repasa en intervalos crecientes: 1 día, 3 días, 1 semana, 2
+                    semanas. Nunca olvidas.
+                  </div>
+                  <span class="tec-tag">Retención</span>
+                </div>
+                <div class="tecnica-card" onclick="showTecnica('mapas')">
+                  <div class="tec-icon">🗺️</div>
+                  <div class="tec-name">Mapas Mentales</div>
+                  <div class="tec-desc">
+                    Visualiza las conexiones entre conceptos. Tu cerebro
+                    recuerda imágenes mucho mejor.
+                  </div>
+                  <span class="tec-tag">Visual</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           12. PÁGINA: PLANES
+      ═══════════════════════════ -->
+          <div class="page" id="page-planes">
+            <div class="planes-page">
+              <h2 class="planes-title">VER PLANES</h2>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 16px;
+                  max-width: 600px;
+                "
+              >
+                <div
+                  style="
+                    background: var(--card);
+                    border: 1px solid var(--border);
+                    border-radius: 18px;
+                    padding: 28px;
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 0.65rem;
+                      font-weight: 800;
+                      letter-spacing: 2px;
+                      text-transform: uppercase;
+                      background: #1a1a1a;
+                      color: var(--muted2);
+                      padding: 4px 10px;
+                      border-radius: 50px;
+                      display: inline-block;
+                      margin-bottom: 16px;
+                    "
+                  >
+                    ⚡ Gratis
+                  </div>
+                  <div
+                    style="
+                      font-family: &quot;Bebas Neue&quot;, sans-serif;
+                      font-size: 2rem;
+                      letter-spacing: 2px;
+                      margin-bottom: 14px;
+                    "
+                  >
+                    BÁSICO
+                  </div>
+                  <div
+                    style="
+                      font-family: &quot;Bebas Neue&quot;, sans-serif;
+                      font-size: 3.5rem;
+                      line-height: 1;
+                    "
+                  >
+                    0<sup
+                      style="
+                        font-size: 1.4rem;
+                        vertical-align: top;
+                        margin-top: 10px;
+                      "
+                      >€</sup
+                    >
+                  </div>
+                  <div
+                    style="
+                      font-size: 0.72rem;
+                      opacity: 0.5;
+                      margin-bottom: 20px;
+                    "
+                  >
+                    Para siempre gratis
+                  </div>
+                  <ul
+                    style="
+                      list-style: none;
+                      font-size: 0.82rem;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                      margin-bottom: 24px;
+                    "
+                  >
+                    <li>✓ Chat IA con 4 modos</li>
+                    <li>✓ 10 preguntas al día</li>
+                    <li>✓ Música para estudiar</li>
+                    <li style="opacity: 0.3">✕ Preguntas ilimitadas</li>
+                    <li style="opacity: 0.3">✕ Exámenes automáticos</li>
+                  </ul>
+                  <div
+                    style="
+                      background: var(--red);
+                      color: white;
+                      border-radius: 10px;
+                      padding: 11px;
+                      text-align: center;
+                      font-family: &quot;Syne&quot;, sans-serif;
+                      font-weight: 700;
+                      font-size: 0.85rem;
+                    "
+                  >
+                    Plan actual ✓
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: var(--red);
+                    border-radius: 18px;
+                    padding: 28px;
+                    position: relative;
+                  "
+                >
+                  <div
+                    style="
+                      position: absolute;
+                      top: -10px;
+                      right: 16px;
+                      background: #ffd93d;
+                      color: #111;
+                      font-size: 0.62rem;
+                      font-weight: 900;
+                      letter-spacing: 1px;
+                      text-transform: uppercase;
+                      padding: 3px 10px;
+                      border-radius: 50px;
+                    "
+                  >
+                    ⭐ Popular
+                  </div>
+                  <div
+                    style="
+                      font-size: 0.65rem;
+                      font-weight: 800;
+                      letter-spacing: 2px;
+                      text-transform: uppercase;
+                      background: rgba(0, 0, 0, 0.2);
+                      color: white;
+                      padding: 4px 10px;
+                      border-radius: 50px;
+                      display: inline-block;
+                      margin-bottom: 16px;
+                    "
+                  >
+                    🚀 Pro Study
+                  </div>
+                  <div
+                    style="
+                      font-family: &quot;Bebas Neue&quot;, sans-serif;
+                      font-size: 2rem;
+                      letter-spacing: 2px;
+                      margin-bottom: 14px;
+                    "
+                  >
+                    PRO STUDY
+                  </div>
+                  <div
+                    style="
+                      font-family: &quot;Bebas Neue&quot;, sans-serif;
+                      font-size: 3.5rem;
+                      line-height: 1;
+                    "
+                  >
+                    <sup
+                      style="
+                        font-size: 1.4rem;
+                        vertical-align: top;
+                        margin-top: 10px;
+                      "
+                      >€</sup
+                    >3
+                  </div>
+                  <div
+                    style="
+                      font-size: 0.72rem;
+                      opacity: 0.6;
+                      margin-bottom: 20px;
+                    "
+                  >
+                    al mes · cancela cuando quieras
+                  </div>
+                  <ul
+                    style="
+                      list-style: none;
+                      font-size: 0.82rem;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                      margin-bottom: 24px;
+                    "
+                  >
+                    <li>✓ 25 preguntas al día 🔥</li>
+                    <li>✓ Exámenes automáticos IA</li>
+                    <li>✓ Rachas y estadísticas</li>
+                    <li>✓ Soporte de Ismael 👨‍💻</li>
+                  </ul>
+                  <div
+                    style="
+                      background: white;
+                      color: var(--red);
+                      border-radius: 10px;
+                      padding: 11px;
+                      text-align: center;
+                      font-family: &quot;Syne&quot;, sans-serif;
+                      font-weight: 700;
+                      font-size: 0.85rem;
+                      cursor: pointer;
+                    "
+                  >
+                    Actualizar a Pro →
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           13. PÁGINA: CHAT POR MATERIA
+      ═══════════════════════════ -->
+          <div class="page" id="page-materia">
+            <div class="chat-page">
+              <div class="messages-wrap" id="materiaWrap">
+                <div class="welcome-block" id="materiaWelcome">
+                  <div class="wb-icon" id="materiaIcon">📐</div>
+                  <h2 class="wb-title">
+                    Chat <span id="materiaTitleSpan">Matemáticas</span>
+                  </h2>
+                  <p class="wb-sub">
+                    Tu profe de
+                    <span id="materiaSubSpan">Matemáticas</span> disponible 24/7
+                  </p>
+                  <div class="sugg-grid" id="materiaSuggs"></div>
+                </div>
+                <div class="messages-list" id="materiaList"></div>
+              </div>
+              <div class="input-dock">
+                <div class="input-box">
+                  <textarea
+                    id="materiaInput"
+                    placeholder="Pregunta sobre esta materia..."
+                    rows="1"
+                    onkeydown="handleMateriaKey(event)"
+                    oninput="autoResize(this)"
+                  ></textarea>
+                  <button class="send-btn" onclick="sendMateria()">➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           PÁGINA: LABORATORIO
+      ═══════════════════════════ -->
+          <div class="page" id="page-laboratorio">
+            <div class="chat-page">
+              <div class="messages-wrap" id="labWrap">
+                <div class="welcome-block" id="labWelcome">
+                  <div class="wb-icon">🔬</div>
+                  <h2 class="wb-title">Labora<span>torio</span></h2>
+                  <p class="wb-sub">
+                    Fórmulas, tablas periódicas, constantes físicas y todo lo
+                    que necesitas para ciencias
+                  </p>
+                  <div class="sugg-grid">
+                    <button class="sugg-btn" onclick="useLabSugg(this)">
+                      ⚗️ Tabla periódica completa
+                    </button>
+                    <button class="sugg-btn" onclick="useLabSugg(this)">
+                      📐 Fórmulas de matemáticas
+                    </button>
+                    <button class="sugg-btn" onclick="useLabSugg(this)">
+                      ⚡ Fórmulas de física
+                    </button>
+                    <button class="sugg-btn" onclick="useLabSugg(this)">
+                      🧪 Reacciones químicas básicas
+                    </button>
+                  </div>
+                </div>
+                <div class="messages-list" id="labList"></div>
+              </div>
+              <div class="input-dock">
+                <div class="input-box">
+                  <textarea
+                    id="labInput"
+                    placeholder="¿Qué fórmula o concepto necesitas?"
+                    rows="1"
+                    onkeydown="
+                      if (event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        sendLab();
+                      }
+                    "
+                    oninput="autoResize(this)"
+                  ></textarea>
+                  <button class="send-btn" onclick="sendLab()">➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           PÁGINA: DEEP WORK
+      ═══════════════════════════ -->
+          <div class="page" id="page-deepwork">
+            <div class="chat-page">
+              <div class="messages-wrap" id="deepWrap">
+                <div class="welcome-block" id="deepWelcome">
+                  <div class="wb-icon">🧠</div>
+                  <h2 class="wb-title">Deep <span>Work</span></h2>
+                  <p class="wb-sub">
+                    Tu cerebro sabe exactamente qué tiene que hacer.
+                    Concentración máxima, cero distracciones.
+                  </p>
+                  <div class="sugg-grid">
+                    <button class="sugg-btn" onclick="useDeepSugg(this)">
+                      🧠 ¿Qué es el Deep Work?
+                    </button>
+                    <button class="sugg-btn" onclick="useDeepSugg(this)">
+                      🎯 Ayúdame a planificar mi sesión de hoy
+                    </button>
+                    <button class="sugg-btn" onclick="useDeepSugg(this)">
+                      📵 Cómo eliminar distracciones
+                    </button>
+                    <button class="sugg-btn" onclick="useDeepSugg(this)">
+                      ⚡ Dame una rutina de Deep Work
+                    </button>
+                  </div>
+                </div>
+                <div class="messages-list" id="deepList"></div>
+              </div>
+              <div class="input-dock">
+                <div class="input-box">
+                  <textarea
+                    id="deepInput"
+                    placeholder="Escribe aquí tu objetivo de hoy..."
+                    rows="1"
+                    onkeydown="
+                      if (event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        sendDeep();
+                      }
+                    "
+                    oninput="autoResize(this)"
+                  ></textarea>
+                  <button class="send-btn" onclick="sendDeep()">➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           PÁGINA: OCIO
+      ═══════════════════════════ -->
+          <div class="page" id="page-ocio">
+            <div class="chat-page">
+              <div class="messages-wrap" id="ocioWrap">
+                <div class="welcome-block" id="ocioWelcome">
+                  <div class="wb-icon">🎮</div>
+                  <h2 class="wb-title">Zona <span>Ocio</span></h2>
+                  <p class="wb-sub">
+                    Te lo has ganado. Charla, pregunta lo que quieras, descansa
+                    la mente 😎
+                  </p>
+                  <div class="sugg-grid">
+                    <button class="sugg-btn" onclick="useOcioSugg(this)">
+                      🎮 Recomiéndame videojuegos
+                    </button>
+                    <button class="sugg-btn" onclick="useOcioSugg(this)">
+                      ⚽ Hablemos de fútbol sala
+                    </button>
+                    <button class="sugg-btn" onclick="useOcioSugg(this)">
+                      🎬 Recomiéndame películas de acción
+                    </button>
+                    <button class="sugg-btn" onclick="useOcioSugg(this)">
+                      😂 Cuéntame un chiste
+                    </button>
+                  </div>
+                </div>
+                <div class="messages-list" id="ocioList"></div>
+              </div>
+              <div class="input-dock">
+                <div class="input-box">
+                  <textarea
+                    id="ocioInput"
+                    placeholder="Habla de lo que quieras..."
+                    rows="1"
+                    onkeydown="
+                      if (event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        sendOcio();
+                      }
+                    "
+                    oninput="autoResize(this)"
+                  ></textarea>
+                  <button class="send-btn" onclick="sendOcio()">➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════
+           14. PÁGINA: CONFIGURACIÓN
+      ═══════════════════════════ -->
+          <div class="page" id="page-config">
+            <div class="inicio-page">
+              <h2
+                style="
+                  font-family: &quot;Bebas Neue&quot;, sans-serif;
+                  font-size: 1.8rem;
+                  letter-spacing: 2px;
+                  margin-bottom: 20px;
+                "
+              >
+                ⚙️ CONFIGURACIÓN
+              </h2>
+              <div
+                style="
+                  background: var(--card);
+                  border: 1px solid var(--border);
+                  border-radius: 16px;
+                  padding: 24px;
+                  max-width: 500px;
+                  margin-bottom: 16px;
+                "
+              >
+                <div style="margin-bottom: 18px">
+                  <div
+                    style="
+                      font-size: 0.72rem;
+                      font-weight: 700;
+                      letter-spacing: 1.5px;
+                      text-transform: uppercase;
+                      color: var(--muted2);
+                      margin-bottom: 8px;
+                    "
+                  >
+                    Nombre
+                  </div>
+                  <input
+                    type="text"
+                    id="configNombre"
+                    style="
+                      width: 100%;
+                      background: var(--card2);
+                      border: 1px solid var(--border);
+                      border-radius: 10px;
+                      padding: 10px 14px;
+                      color: var(--white);
+                      font-family: &quot;DM Sans&quot;, sans-serif;
+                      font-size: 0.88rem;
+                      outline: none;
+                    "
+                    placeholder="Tu nombre"
+                  />
+                </div>
+                <div style="margin-bottom: 18px">
+                  <div
+                    style="
+                      font-size: 0.72rem;
+                      font-weight: 700;
+                      letter-spacing: 1.5px;
+                      text-transform: uppercase;
+                      color: var(--muted2);
+                      margin-bottom: 8px;
+                    "
+                  >
+                    Curso
+                  </div>
+                  <input
+                    type="text"
+                    id="configCurso"
+                    style="
+                      width: 100%;
+                      background: var(--card2);
+                      border: 1px solid var(--border);
+                      border-radius: 10px;
+                      padding: 10px 14px;
+                      color: var(--white);
+                      font-family: &quot;DM Sans&quot;, sans-serif;
+                      font-size: 0.88rem;
+                      outline: none;
+                    "
+                    placeholder="Ej: 2º ESO"
+                  />
+                </div>
+                <button
+                  onclick="saveConfig()"
+                  style="
+                    background: var(--red);
+                    color: white;
+                    border: none;
+                    border-radius: 10px;
+                    padding: 12px 24px;
+                    font-family: &quot;Syne&quot;, sans-serif;
+                    font-size: 0.88rem;
+                    font-weight: 700;
+                    cursor: pointer;
+                  "
+                >
+                  Guardar cambios
+                </button>
+              </div>
+              <div
+                style="
+                  background: var(--card);
+                  border: 1px solid rgba(232, 23, 46, 0.3);
+                  border-radius: 16px;
+                  padding: 24px;
+                  max-width: 500px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    letter-spacing: 1.5px;
+                    text-transform: uppercase;
+                    color: var(--red);
+                    margin-bottom: 6px;
+                  "
+                >
+                  &#128273; API Key de Groq
+                </div>
+                <div
+                  style="
+                    font-size: 0.78rem;
+                    color: var(--muted2);
+                    margin-bottom: 14px;
+                    line-height: 1.6;
+                  "
+                >
+                  Consigue tu key gratis en
+                  <a
+                    href="https://console.groq.com"
+                    target="_blank"
+                    style="color: var(--red)"
+                    >console.groq.com</a
+                  >
+                  &rarr; API Keys &rarr; Create API Key
+                </div>
+                <input
+                  type="password"
+                  id="configGroqKey"
+                  style="
+                    width: 100%;
+                    background: var(--card2);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                    padding: 10px 14px;
+                    color: var(--white);
+                    font-family: monospace;
+                    font-size: 0.85rem;
+                    outline: none;
+                    margin-bottom: 12px;
+                  "
+                  placeholder="gsk_..."
+                />
+                <div style="display: flex; gap: 10px">
+                  <button
+                    onclick="saveGroqKey()"
+                    style="
+                      background: var(--red);
+                      color: white;
+                      border: none;
+                      border-radius: 10px;
+                      padding: 11px 20px;
+                      font-family: &quot;Syne&quot;, sans-serif;
+                      font-size: 0.85rem;
+                      font-weight: 700;
+                      cursor: pointer;
+                      flex: 1;
+                    "
+                  >
+                    &#128190; Guardar key
+                  </button>
+                  <button
+                    onclick="testGroqKey()"
+                    style="
+                      background: transparent;
+                      color: var(--white);
+                      border: 1px solid var(--border);
+                      border-radius: 10px;
+                      padding: 11px 20px;
+                      font-family: &quot;Syne&quot;, sans-serif;
+                      font-size: 0.85rem;
+                      font-weight: 700;
+                      cursor: pointer;
+                    "
+                  >
+                    &#129514; Probar
+                  </button>
+                </div>
+                <div
+                  id="keyStatus"
+                  style="margin-top: 10px; font-size: 0.78rem; display: none"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ═══════════════════════════
+     14. MODAL: AÑADIR EVENTO
+═══════════════════════════ -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <h3>📅 Añadir evento</h3>
+        <input
+          type="text"
+          id="modalTitle"
+          placeholder="Ej: Examen de Matemáticas"
+        />
+        <select id="modalType">
+          <option value="exam">📝 Examen</option>
+          <option value="note">📌 Recordatorio</option>
+          <option value="task">📋 Tarea</option>
+        </select>
+        <input type="date" id="modalDate" />
+        <div class="modal-btns">
+          <button class="modal-cancel" onclick="closeModal()">Cancelar</button>
+          <button class="modal-confirm" onclick="saveEvent()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let GROQ_KEY = localStorage.getItem("upstudy_groq_key") || "";
+      const GROQ_MODEL = "llama-3.3-70b-versatile"; // Mejor modelo Groq
+      const MAX_Q = 999; // Sin límite
+
+      // ════════════════════════════════
+      // 1. CARGAR DATOS DEL USUARIO
+      // ════════════════════════════════
+      let user;
+      try {
+        user = JSON.parse(
+          localStorage.getItem("upstudy_user") ||
+            '{"nombre":"Ismael","curso":"2\u00ba ESO","materias":[],"objetivo":"8"}',
+        );
+      } catch (e) {
+        user = {
+          nombre: "Ismael",
+          curso: "2\u00ba ESO",
+          materias: [],
+          objetivo: "8",
+        };
+      }
+      let history = [],
+        examHistory = [],
+        materiaHistory = [];
+      let currentMode = "explicar",
+        currentMateria = "";
+      let events = JSON.parse(localStorage.getItem("upstudy_events") || "[]");
+      let notes = JSON.parse(localStorage.getItem("upstudy_notes") || "[]");
+      let rutinas = JSON.parse(localStorage.getItem("upstudy_rutinas") || "[]");
+      let allChats = JSON.parse(localStorage.getItem("upstudy_chats") || "[]");
+      let isLoading = false;
+      let currentCalDate = new Date();
+      let currentNoteTag = "";
+
+      function today() {
+        return new Date().toISOString().split("T")[0];
+      }
+      let qToday = parseInt(
+        localStorage.getItem("upstudy_q_" + today()) || "0",
+      );
+
+      // ════════════════════════════════
+      // 2. INICIALIZACIÓN AL CARGAR
+      // ════════════════════════════════
+      window.addEventListener("load", () => {
+        const initials = (user.nombre || "IS").substring(0, 2).toUpperCase();
+        document.getElementById("sbAv").textContent = initials;
+        document.getElementById("sbName").textContent = user.nombre || "Ismael";
+        document.getElementById("sbCurso").textContent =
+          user.curso || "Plan Gratuito";
+        document.getElementById("greetName").textContent =
+          user.nombre || "Ismael";
+        document.getElementById("configNombre").value = user.nombre || "";
+        document.getElementById("configCurso").value = user.curso || "";
+        updateStreak();
+        updateQCount();
+        // Show no-key warning
+        const warn = document.getElementById("noKeyWarning");
+        if (warn) warn.style.display = GROQ_KEY ? "none" : "block";
+        renderCalendar();
+        renderNotes();
+        renderRutinas();
+        renderRecentChats();
+        renderRachaPage();
+        renderMateriasNav();
+        document.getElementById("modeRow").style.display = "none";
+      });
+
+      // ════════════════════════════════
+      // 3. NAVEGACIÓN ENTRE PÁGINAS
+      // ════════════════════════════════
+      function showPage(name, btn) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById("page-" + name).classList.add("active");
+        if (btn) btn.classList.add("active");
+        document.getElementById("modeRow").style.display =
+          name === "chat" ? "flex" : "none";
+        if (name === "calendario") renderCalendar();
+        if (name === "anotaciones") renderNotes();
+        if (name === "config") {
+          const ki = document.getElementById("configGroqKey");
+          if (ki && GROQ_KEY) ki.value = GROQ_KEY;
+        }
+        if (name === "rutinas") renderRutinas();
+      }
+
+      // ════════════════════════════════
+      // 4. LÓGICA DEL CHAT IA
+      // ════════════════════════════════
+      const modeInstr = {
+        explicar:
+          "Modo EXPLICAR: explica conceptos con claridad, ejemplos cotidianos y analogías simples.",
+        corregir:
+          "Modo CORREGIR: analiza el ejercicio, señala errores con amabilidad y explica cómo corregirlos.",
+        examen:
+          "Modo EXAMEN: haz preguntas tipo examen una a una y evalúa las respuestas del alumno.",
+        resumir:
+          "Modo RESUMIR: crea un resumen claro y estructurado con los puntos más importantes.",
+      };
+
+      function setMode(btn) {
+        document
+          .querySelectorAll(".mode-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+      }
+
+      function useSugg(btn) {
+        document.getElementById("chatInput").value = btn.textContent
+          .replace(/^[^\w]+/, "")
+          .trim();
+        sendMessage();
+      }
+
+      function handleKey(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      }
+      function handleExamKey(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendExam();
+        }
+      }
+      function handleMateriaKey(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMateria();
+        }
+      }
+      function autoResize(el) {
+        el.style.height = "auto";
+        el.style.height = Math.min(el.scrollHeight, 100) + "px";
+      }
+
+      async function sendMessage() {
+        const input = document.getElementById("chatInput");
+        const text = input.value.trim();
+        if (!text || isLoading) return;
+        if (qToday >= MAX_Q) {
+          addBubble(
+            "bot",
+            "⚠️ Has usado tus 10 preguntas de hoy. Con <strong>Pro Study</strong> tienes 25 al día 🚀",
+            "messagesList",
+            "messagesWrap",
+          );
+          return;
+        }
+        document.getElementById("welcomeBlock").style.display = "none";
+        isLoading = true;
+        document.getElementById("sendBtn").disabled = true;
+        input.value = "";
+        input.style.height = "auto";
+        addBubble("user", text, "messagesList", "messagesWrap");
+        history.push({ role: "user", content: text });
+        showTyping("messagesList", "messagesWrap", "typingMsg");
+        const sys = `Eres UpStudy, la mejor IA de estudio del mundo, de UpStudy Academy.
+Ayudas a ${user.nombre || "el alumno"} de ${user.curso || "ESO"} cuyo objetivo es sacar un ${user.objetivo || "10"}.
+Sus materias: ${user.materias?.join(", ") || "varias"}.
+REGLAS: 1) Explica MUY SIMPLE como a alguien de 12 años. 2) Ve AL GRANO: respuesta primero, explicación después. 3) Usa ejemplos cotidianos (fútbol, videojuegos, comida). 4) Después de explicar haz UNA pregunta para verificar comprensión. 5) Corrige con amabilidad. 6) Usa emojis con moderación. 7) SIEMPRE en español. 8) Motiva cuando el alumno acierta. ${modeInstr[currentMode]}`;
+        await callGroq(
+          sys,
+          history,
+          (reply) => {
+            history.push({ role: "assistant", content: reply });
+            removeTyping("typingMsg");
+            addBubble("bot", fmt(reply), "messagesList", "messagesWrap");
+            qToday++;
+            localStorage.setItem("upstudy_q_" + today(), qToday);
+            updateQCount();
+            saveRecentChat(text);
+          },
+          () => {
+            removeTyping("typingMsg");
+            addBubble(
+              "bot",
+              "⚠️ Error al conectar con la IA. Comprueba tu conexión a internet e inténtalo de nuevo.",
+              "messagesList",
+              "messagesWrap",
+            );
+          },
+        );
+        isLoading = false;
+        document.getElementById("sendBtn").disabled = false;
+      }
+
+      async function sendExam() {
+        const input = document.getElementById("examInput");
+        const text = input.value.trim();
+        if (!text || isLoading) return;
+        isLoading = true;
+        input.value = "";
+        input.style.height = "auto";
+        addBubble("user", text, "examList", "examWrap");
+        examHistory.push({ role: "user", content: text });
+        showTyping("examList", "examWrap", "typingExam");
+        const sys = `Eres UpStudy en modo EXAMEN para ${user.nombre || "el alumno"} de ${user.curso || "ESO"}. Genera preguntas tipo examen una a una. Evalúa cada respuesta, explica los errores y celebra los aciertos. Siempre en español.`;
+        await callGroq(
+          sys,
+          examHistory,
+          (reply) => {
+            examHistory.push({ role: "assistant", content: reply });
+            removeTyping("typingExam");
+            addBubble("bot", fmt(reply), "examList", "examWrap");
+          },
+          () => {
+            removeTyping("typingExam");
+            addBubble("bot", "⚠️ Error.", "examList", "examWrap");
+          },
+        );
+        isLoading = false;
+      }
+
+      function useExamSugg(btn) {
+        document.getElementById("examInput").value = btn.textContent
+          .replace(/^[^\w]+/, "")
+          .trim();
+        sendExam();
+      }
+
+      async function callGroq(system, msgs, onOk, onErr) {
+        try {
+          const res = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${GROQ_KEY}`,
+              },
+              body: JSON.stringify({
+                model: GROQ_MODEL,
+                max_tokens: 1000,
+                messages: [{ role: "system", content: system }, ...msgs],
+              }),
+            },
+          );
+          const data = await res.json();
+          onOk(data.choices?.[0]?.message?.content || "Error al responder.");
+        } catch (e) {
+          console.error("Groq error:", e);
+          onErr();
+        }
+      }
+
+      function addBubble(role, html, listId, wrapId) {
+        const list = document.getElementById(listId);
+        const div = document.createElement("div");
+        div.className = `bubble ${role}`;
+        div.innerHTML = `<div class="b-av ${role}">${role === "bot" ? "🎓" : "🧑"}</div><div class="b-msg">${html}</div>`;
+        list.appendChild(div);
+        document.getElementById(wrapId).scrollTop = 99999;
+      }
+
+      function showTyping(listId, wrapId, id) {
+        const list = document.getElementById(listId);
+        const div = document.createElement("div");
+        div.className = "bubble bot";
+        div.id = id;
+        div.innerHTML = `<div class="b-av bot">🎓</div><div class="b-msg"><div class="typing-dots"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+        list.appendChild(div);
+        document.getElementById(wrapId).scrollTop = 99999;
+      }
+      function removeTyping(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      }
+      function fmt(t) {
+        return t
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.*?)\*/g, "<em>$1</em>")
+          .replace(/`(.*?)`/g, "<code>$1</code>")
+          .replace(/\n/g, "<br>");
+      }
+      function updateQCount() {
+        const rem = Math.max(0, MAX_Q - qToday);
+        const el = document.getElementById("qCount");
+        if (el) {
+          el.textContent =
+            rem > 0
+              ? `${rem}/10 preguntas hoy (Pro: 25)`
+              : "⚠️ Límite alcanzado — Actualiza a Pro";
+          if (!rem) el.style.color = "var(--red)";
+        }
+        const wel = document.getElementById("wQuestions");
+        if (wel) wel.textContent = qToday;
+      }
+
+      // ════════════════════════════════
+      // 5. LÓGICA DEL CALENDARIO
+      // ════════════════════════════════
+      function renderCalendar() {
+        const months = [
+          "Enero",
+          "Febrero",
+          "Marzo",
+          "Abril",
+          "Mayo",
+          "Junio",
+          "Julio",
+          "Agosto",
+          "Septiembre",
+          "Octubre",
+          "Noviembre",
+          "Diciembre",
+        ];
+        document.getElementById("calMonth").textContent =
+          `${months[currentCalDate.getMonth()]} ${currentCalDate.getFullYear()}`;
+        const grid = document.getElementById("calGrid");
+        const days = ["LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM"];
+        const firstDay = new Date(
+          currentCalDate.getFullYear(),
+          currentCalDate.getMonth(),
+          1,
+        ).getDay();
+        const daysInMonth = new Date(
+          currentCalDate.getFullYear(),
+          currentCalDate.getMonth() + 1,
+          0,
+        ).getDate();
+        const today = new Date();
+        let html = days
+          .map((d) => `<div class="cal-day-header">${d}</div>`)
+          .join("");
+        const offset = firstDay === 0 ? 6 : firstDay - 1;
+        for (let i = 0; i < offset; i++)
+          html += `<div class="cal-day empty"></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${currentCalDate.getFullYear()}-${String(currentCalDate.getMonth() + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const isToday =
+            d === today.getDate() &&
+            currentCalDate.getMonth() === today.getMonth() &&
+            currentCalDate.getFullYear() === today.getFullYear();
+          const hasEvent = events.some((e) => e.date === dateStr);
+          html += `<div class="cal-day ${isToday ? "today" : ""} ${hasEvent ? "has-event" : ""}" onclick="selectDay('${dateStr}')">${d}</div>`;
+        }
+        grid.innerHTML = html;
+        renderEvents();
+      }
+      function changeMonth(dir) {
+        currentCalDate.setMonth(currentCalDate.getMonth() + dir);
+        renderCalendar();
+      }
+      function renderEvents() {
+        const list = document.getElementById("eventsList");
+        const m = currentCalDate.getMonth(),
+          y = currentCalDate.getFullYear();
+        const me = events
+          .filter((e) => {
+            const d = new Date(e.date);
+            return d.getMonth() === m && d.getFullYear() === y;
+          })
+          .sort((a, b) => new Date(a.date) - new Date(b.date));
+        if (!me.length) {
+          list.innerHTML =
+            '<p style="font-size:0.8rem;color:var(--muted2);padding:8px 0;">No hay eventos este mes</p>';
+          return;
+        }
+        list.innerHTML = me
+          .map(
+            (e) =>
+              `<div class="event-item"><div class="event-dot ${e.type}"></div><div class="event-info"><div class="event-title">${e.title}</div><div class="event-date">${new Date(e.date + "T12:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" })}</div></div></div>`,
+          )
+          .join("");
+        const nextExam = events
+          .filter((e) => e.type === "exam" && new Date(e.date) >= new Date())
+          .sort((a, b) => new Date(a.date) - new Date(b.date))[0];
+        if (nextExam) {
+          const days = Math.ceil(
+            (new Date(nextExam.date) - new Date()) / (1000 * 60 * 60 * 24),
+          );
+          document.getElementById("wExam").textContent = days + "d";
+          document.getElementById("wExamSub").textContent = nextExam.title;
+        }
+      }
+      function selectDay(dateStr) {
+        document.getElementById("modalDate").value = dateStr;
+        openAddEvent();
+      }
+      function openAddEvent() {
+        document.getElementById("modalOverlay").classList.add("open");
+      }
+      function closeModal() {
+        document.getElementById("modalOverlay").classList.remove("open");
+      }
+      function saveEvent() {
+        const title = document.getElementById("modalTitle").value.trim();
+        const type = document.getElementById("modalType").value;
+        const date = document.getElementById("modalDate").value;
+        if (!title || !date) return;
+        events.push({ title, type, date });
+        localStorage.setItem("upstudy_events", JSON.stringify(events));
+        document.getElementById("modalTitle").value = "";
+        closeModal();
+        renderCalendar();
+      }
+
+      // ════════════════════════════════
+      // 6. LÓGICA DE ANOTACIONES
+      // ════════════════════════════════
+      function tagNote(tag) {
+        currentNoteTag = tag;
+        document
+          .querySelectorAll(".note-tag-btn")
+          .forEach(
+            (b) =>
+              (b.style.borderColor = b.textContent === tag ? "var(--red)" : ""),
+          );
+      }
+      function saveNote() {
+        const title = document.getElementById("noteTitle").value.trim();
+        const content = document.getElementById("noteContent").value.trim();
+        if (!title && !content) return;
+        notes.unshift({
+          title: title || "Sin título",
+          content,
+          tag: currentNoteTag,
+          date: new Date().toLocaleDateString("es-ES"),
+        });
+        localStorage.setItem("upstudy_notes", JSON.stringify(notes));
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteContent").value = "";
+        currentNoteTag = "";
+        renderNotes();
+      }
+      function renderNotes() {
+        const grid = document.getElementById("notesGrid");
+        if (!notes.length) {
+          grid.innerHTML =
+            '<p style="font-size:0.82rem;color:var(--muted2);">Aún no hay anotaciones.</p>';
+          return;
+        }
+        grid.innerHTML = notes
+          .map(
+            (n) =>
+              `<div class="note-card">${n.tag ? `<div style="font-size:0.65rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:6px;">${n.tag}</div>` : ""}<h4>${n.title}</h4><p>${n.content}</p><div class="note-card-date">${n.date}</div></div>`,
+          )
+          .join("");
+      }
+
+      // ════════════════════════════════
+      // 7. LÓGICA DE RUTINAS
+      // ════════════════════════════════
+      function addRutina() {
+        const name = document.getElementById("rutinaName").value.trim();
+        const start = document.getElementById("rutinaStart").value;
+        const end = document.getElementById("rutinaEnd").value;
+        const materia = document.getElementById("rutinaMateria").value.trim();
+        if (!name) return;
+        rutinas.push({ name, start, end, materia });
+        localStorage.setItem("upstudy_rutinas", JSON.stringify(rutinas));
+        document.getElementById("rutinaName").value = "";
+        document.getElementById("rutinaMateria").value = "";
+        renderRutinas();
+      }
+      function renderRutinas() {
+        const list = document.getElementById("rutinasList");
+        if (!rutinas.length) {
+          list.innerHTML =
+            '<p style="font-size:0.82rem;color:var(--muted2);">Aún no hay rutinas.</p>';
+          return;
+        }
+        list.innerHTML = rutinas
+          .map(
+            (r, i) =>
+              `<div class="rutina-item"><div class="ri-icon">📋</div><div class="ri-info"><div class="ri-name">${r.name}${r.materia ? " · " + r.materia : ""}</div><div class="ri-time">${r.start || "?"} — ${r.end || "?"}</div></div><button class="ri-delete" onclick="deleteRutina(${i})">🗑️</button></div>`,
+          )
+          .join("");
+      }
+      function deleteRutina(i) {
+        rutinas.splice(i, 1);
+        localStorage.setItem("upstudy_rutinas", JSON.stringify(rutinas));
+        renderRutinas();
+      }
+
+      // ════════════════════════════════
+      // 8. CHATS RECIENTES
+      // ════════════════════════════════
+      function saveRecentChat(text) {
+        const title = text.length > 35 ? text.substring(0, 35) + "..." : text;
+        allChats.unshift({ id: Date.now(), title });
+        if (allChats.length > 8) allChats = allChats.slice(0, 8);
+        localStorage.setItem("upstudy_chats", JSON.stringify(allChats));
+        renderRecentChats();
+      }
+      function renderRecentChats() {
+        const c = document.getElementById("recentChats");
+        if (!allChats.length) {
+          c.innerHTML =
+            '<div style="padding:8px 10px;font-size:0.72rem;color:var(--muted2);">Sin chats aún</div>';
+          return;
+        }
+        c.innerHTML = allChats
+          .slice(0, 3)
+          .map(
+            (ch) =>
+              `<button class="nav-item" onclick="showPage('chat',this)" style="font-size:0.75rem;"><span class="ni-icon">💬</span> ${ch.title}</button>`,
+          )
+          .join("");
+      }
+
+      // ════════════════════════════════
+      // 9. PÁGINA DE RACHAS
+      // ════════════════════════════════
+      function updateStreak() {
+        const streak = parseInt(localStorage.getItem("upstudy_streak") || "1");
+        document.getElementById("streakNum").textContent = streak;
+        document.getElementById("wStreak").textContent = streak;
+        const days = ["L", "M", "X", "J", "V", "S", "D"];
+        const todayDay = new Date().getDay();
+        const c = document.getElementById("streakDays");
+        c.innerHTML = days
+          .map((d, i) => {
+            const done = i < todayDay;
+            const isToday = i === todayDay - 1;
+            return `<div class="s-day ${done ? "done" : ""} ${isToday ? "today" : ""}">${d}</div>`;
+          })
+          .join("");
+        const lastDate = localStorage.getItem("upstudy_last_visit");
+        const todayStr = today();
+        if (lastDate !== todayStr) {
+          const newStreak = lastDate === yesterday() ? streak + 1 : 1;
+          localStorage.setItem("upstudy_streak", newStreak);
+          localStorage.setItem("upstudy_last_visit", todayStr);
+        }
+      }
+      function yesterday() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return d.toISOString().split("T")[0];
+      }
+      function renderRachaPage() {
+        const streak = parseInt(localStorage.getItem("upstudy_streak") || "1");
+        if (document.getElementById("rachaActual"))
+          document.getElementById("rachaActual").textContent = streak;
+        if (document.getElementById("rachaMejor"))
+          document.getElementById("rachaMejor").textContent = Math.max(
+            streak,
+            parseInt(localStorage.getItem("upstudy_best_streak") || "1"),
+          );
+        if (document.getElementById("rachaTotal"))
+          document.getElementById("rachaTotal").textContent = streak;
+        const cal = document.getElementById("rachaCalendar");
+        if (cal)
+          cal.innerHTML = Array.from({ length: 30 }, (_, i) => {
+            const done = i < streak;
+            return `<div style="aspect-ratio:1;border-radius:6px;background:${done ? "var(--red)" : "var(--card2)"};display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:${done ? "white" : "var(--muted2)"};">${done ? "🔥" : ""}</div>`;
+          }).join("");
+      }
+
+      // ════════════════════════════════
+      // 10. GUÍA DE PRODUCTIVIDAD
+      // ════════════════════════════════
+      function showTecnica(key) {
+        const t = {
+          pomodoro:
+            "🍅 Técnica Pomodoro\n\nEstudia 25 minutos sin interrupciones. Descansa 5 minutos. Cada 4 pomodoros, descansa 15-30 minutos.\n\n¿Por qué funciona? Tu cerebro no puede concentrarse más de 25-30 minutos. Al dividir el trabajo en bloques reduces el agotamiento.",
+          feynman:
+            "🧠 Método Feynman\n\n1. Elige el concepto\n2. Explícalo como si enseñaras a un niño de 5 años\n3. Cuando te atasques, vuelve al libro\n4. Simplifica aún más\n\n¿Por qué funciona? Revelar exactamente qué partes no entiendes del todo.",
+          recall:
+            "🔁 Active Recall\n\nCierra el libro e intenta recordar todo lo que sabes. Escríbelo. Luego compara con el original.\n\nEstudios demuestran que es hasta 3 veces más efectivo que releer.",
+          cornell:
+            "📓 Notas Cornell\n\nDivide la hoja en 3 zonas:\n• Columna izquierda (30%): palabras clave y preguntas\n• Zona principal (70%): tus apuntes\n• Pie de página: resumen de 2-3 frases",
+          espaciada:
+            "📅 Repetición Espaciada\n\nRepasa en estos intervalos:\n• Día 1: Estudias\n• Día 2: Repaso (15 min)\n• Día 4: Repaso (10 min)\n• Día 7: Repaso (5 min)\n• Día 14: Repaso (5 min)",
+          mapas:
+            "🗺️ Mapas Mentales\n\nPon el tema en el centro. Dibuja ramas para cada subtema. Usa colores, imágenes y palabras clave.\n\nTu cerebro recuerda imágenes mucho mejor que listas de texto.",
+        };
+        if (t[key]) alert(t[key]);
+      }
+
+      // ════════════════════════════════
+      // 11. CONFIGURACIÓN
+      // ════════════════════════════════
+      function saveConfig() {
+        user.nombre =
+          document.getElementById("configNombre").value.trim() || user.nombre;
+        user.curso =
+          document.getElementById("configCurso").value.trim() || user.curso;
+        localStorage.setItem("upstudy_user", JSON.stringify(user));
+        document.getElementById("sbName").textContent = user.nombre;
+        document.getElementById("sbCurso").textContent = user.curso;
+        document.getElementById("greetName").textContent = user.nombre;
+        alert("¡Guardado! ✅");
+      }
+      function cerrarSesion() {
+        if (confirm("¿Cerrar sesión?")) window.location.href = "index.html";
+      }
+
+      function saveGroqKey() {
+        const key = document.getElementById("configGroqKey").value.trim();
+        if (!key.startsWith("gsk_")) {
+          showKeyStatus("❌ La key debe empezar por gsk_", "red");
+          return;
+        }
+        GROQ_KEY = key;
+        localStorage.setItem("upstudy_groq_key", key);
+        showKeyStatus("✅ ¡Key guardada! Ya puedes usar la IA.", "green");
+      }
+
+      async function testGroqKey() {
+        const key =
+          document.getElementById("configGroqKey").value.trim() || GROQ_KEY;
+        if (!key) {
+          showKeyStatus("❌ Introduce una key primero", "red");
+          return;
+        }
+        showKeyStatus("⏳ Probando conexión...", "var(--muted2)");
+        try {
+          const res = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + key,
+              },
+              body: JSON.stringify({
+                model: GROQ_MODEL,
+                max_tokens: 10,
+                messages: [{ role: "user", content: "di ok" }],
+              }),
+            },
+          );
+          const data = await res.json();
+          if (data.choices) {
+            showKeyStatus("✅ Conexión perfecta. ¡La IA funciona!", "green");
+          } else {
+            showKeyStatus(
+              "❌ Key incorrecta: " + (data.error?.message || "error"),
+              "red",
+            );
+          }
+        } catch (e) {
+          showKeyStatus("❌ Error de red: " + e.message, "red");
+        }
+      }
+
+      function showKeyStatus(msg, color) {
+        const el = document.getElementById("keyStatus");
+        if (!el) return;
+        el.style.display = "block";
+        el.style.color =
+          color === "green"
+            ? "#4ade80"
+            : color === "red"
+              ? "var(--red)"
+              : color;
+        el.textContent = msg;
+      }
+
+      // ════════════════════════════════
+      // 12. MATERIAS EN EL SIDEBAR
+      // ════════════════════════════════
+      const materiaIcons = {
+        Matemáticas: "📐",
+        Lengua: "📖",
+        Inglés: "🇬🇧",
+        Francés: "🇫🇷",
+        Biología: "🔬",
+        Química: "⚗️",
+        Historia: "🏛️",
+        Geografía: "🌍",
+        Física: "🔭",
+        Filosofía: "🎭",
+        Música: "🎵",
+        Plástica: "🎨",
+        "Ed. Física": "⚽",
+        Cono: "🌿",
+        Tecnología: "💻",
+        Economía: "📊",
+      };
+      const materiaSuggs = {
+        Matemáticas: [
+          "¿Cómo resuelvo ecuaciones?",
+          "¿Qué son las fracciones?",
+          "Explícame las probabilidades",
+          "Ayúdame con geometría",
+        ],
+        Lengua: [
+          "¿Cómo hago un análisis sintáctico?",
+          "Tipos de oraciones",
+          "Figuras retóricas",
+          "Corrige mi redacción",
+        ],
+        Inglés: [
+          "Diferencia present perfect vs past simple",
+          "Vocabulario cotidiano",
+          "Corrige mi writing",
+          "Practica speaking",
+        ],
+        Francés: [
+          "Conjugación del verbo être",
+          "Vocabulario básico",
+          "Corrige mi dictado",
+          "Artículos en francés",
+        ],
+        Biología: [
+          "¿Cómo funciona la célula?",
+          "La fotosíntesis fácil",
+          "Sistema digestivo",
+          "La genética básica",
+        ],
+        Química: [
+          "¿Qué es un enlace covalente?",
+          "La tabla periódica",
+          "Balancear ecuaciones",
+          "Ácidos y bases",
+        ],
+        Historia: [
+          "¿Qué causó la 1ª GM?",
+          "La Revolución Francesa",
+          "La época medieval",
+          "2ª GM consecuencias",
+        ],
+        Geografía: [
+          "Climas del mundo",
+          "Países de Europa",
+          "Tipos de relieve",
+          "Economía mundial",
+        ],
+        Física: [
+          "¿Qué es la velocidad?",
+          "Las leyes de Newton",
+          "Electricidad básica",
+          "Ondas y sonido",
+        ],
+        Filosofía: [
+          "Método socrático",
+          "Platón vs Aristóteles",
+          "El existencialismo",
+          "¿Qué es la ética?",
+        ],
+      };
+
+      function renderMateriasNav() {
+        const c = document.getElementById("materiasNav");
+        const mats = (user.materias || []).map((m) =>
+          m.replace(/^[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]+/, "").trim(),
+        );
+        if (!mats.length) {
+          c.innerHTML =
+            '<div style="padding:8px 10px;font-size:0.72rem;color:var(--muted2);">Sin materias configuradas</div>';
+          return;
+        }
+        c.innerHTML = mats
+          .map(
+            (m) =>
+              `<button class="nav-item" onclick="showMateria('${m}',this)"><span class="ni-icon">${materiaIcons[m] || "📚"}</span> ${m}</button>`,
+          )
+          .join("");
+      }
+
+      function showMateria(materia, btn) {
+        showPage("materia", btn);
+        currentMateria = materia;
+        materiaHistory = [];
+        const icon = materiaIcons[materia] || "📚";
+        document.getElementById("materiaIcon").textContent = icon;
+        document.getElementById("materiaTitleSpan").textContent = materia;
+        document.getElementById("materiaSubSpan").textContent = materia;
+        document.getElementById("materiaList").innerHTML = "";
+        document.getElementById("materiaWelcome").style.display = "";
+        const suggs = materiaSuggs[materia] || [
+          "Explícame un concepto",
+          "Ponme un ejercicio",
+          "Hazme un resumen",
+          "Ponme un examen",
+        ];
+        document.getElementById("materiaSuggs").innerHTML = suggs
+          .map(
+            (s) =>
+              `<button class="sugg-btn" onclick="useMateriaSucc('${s}')">${icon} ${s}</button>`,
+          )
+          .join("");
+      }
+
+      function useMateriaSucc(text) {
+        document.getElementById("materiaInput").value = text;
+        sendMateria();
+      }
+
+      async function sendMateria() {
+        const input = document.getElementById("materiaInput");
+        const text = input.value.trim();
+        if (!text || isLoading) return;
+        document.getElementById("materiaWelcome").style.display = "none";
+        isLoading = true;
+        input.value = "";
+        input.style.height = "auto";
+        addBubble("user", text, "materiaList", "materiaWrap");
+        materiaHistory.push({ role: "user", content: text });
+        showTyping("materiaList", "materiaWrap", "typingMateria");
+        const sys = `Eres UpStudy, el mejor profesor de ${currentMateria} del mundo, de UpStudy Academy. Ayudas a ${user.nombre || "el alumno"} de ${user.curso || "ESO"}. REGLAS: 1) MUY SIMPLE y directo. 2) AL GRANO: respuesta primero. 3) Ejemplos cotidianos. 4) Haz UNA pregunta para verificar comprensión. 5) Corrige con amabilidad. 6) SIEMPRE en español. 7) Especialízate en ${currentMateria}.`;
+        await callGroq(
+          sys,
+          materiaHistory,
+          (reply) => {
+            materiaHistory.push({ role: "assistant", content: reply });
+            removeTyping("typingMateria");
+            addBubble("bot", fmt(reply), "materiaList", "materiaWrap");
+            saveRecentChat(`[${currentMateria}] ${text}`);
+          },
+          () => {
+            removeTyping("typingMateria");
+            addBubble("bot", "⚠️ Error.", "materiaList", "materiaWrap");
+          },
+        );
+        isLoading = false;
+      }
+
+      // ════════════════════════════════
+      // 13. MÚSICA — Web Audio API mejorado
+      // ════════════════════════════════
+      let audioCtx = null,
+        masterGain = null,
+        currentNodes = [],
+        currentSoundKey = null;
+      let timerInterval = null,
+        timerSeconds = 25 * 60,
+        timerRunning = false;
+
+      const soundMeta = {
+        mozart: { name: "Mozart — Piano clásico", icon: "🎼" },
+        bosque: { name: "Bosque tranquilo — Naturaleza", icon: "🌲" },
+        chimenea: { name: "Chimenea — Fuego crepitando", icon: "🔥" },
+        alfa: { name: "Ondas Alfa — Binaural 10Hz", icon: "🧠" },
+      };
+
+      function getCtx() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.7;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function stopMusic() {
+        currentNodes.forEach((n) => {
+          try {
+            n.stop ? n.stop() : n.disconnect();
+          } catch (e) {}
+        });
+        currentNodes = [];
+        document
+          .querySelectorAll(".music-card")
+          .forEach((c) => c.classList.remove("playing"));
+        document
+          .querySelectorAll(".mc-btn")
+          .forEach((b) => (b.textContent = "▶ Reproducir"));
+        document.getElementById("nowPlaying").classList.add("hidden");
+        currentSoundKey = null;
+      }
+
+      function playSound(key) {
+        stopMusic();
+        currentSoundKey = key;
+        const ctx = getCtx();
+
+        if (key === "mozart") {
+          // Piano melódico: armonías de Mozart en bucle con variaciones
+          const scale = [
+            261.63, 293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25,
+            587.33, 659.25,
+          ];
+          const melody = [
+            0, 2, 4, 7, 4, 2, 0, 5, 4, 2, 0, 2, 4, 5, 7, 9, 7, 5, 4, 2, 4, 5, 0,
+            4, 7, 4, 0,
+          ];
+          const bass = [0, 0, 4, 4, 5, 5, 4, 4];
+          let t = ctx.currentTime + 0.1;
+          const tempo = 0.38;
+
+          function scheduleLoop() {
+            // Melodía principal
+            melody.forEach((ni, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.value = scale[ni] * 2;
+              g.gain.setValueAtTime(0, t + i * tempo);
+              g.gain.linearRampToValueAtTime(0.18, t + i * tempo + 0.04);
+              g.gain.exponentialRampToValueAtTime(
+                0.001,
+                t + i * tempo + tempo * 0.85,
+              );
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start(t + i * tempo);
+              osc.stop(t + i * tempo + tempo);
+              currentNodes.push(osc);
+            });
+            // Bajo
+            bass.forEach((ni, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.value = scale[ni] * 0.5;
+              g.gain.setValueAtTime(0, t + i * tempo * 3.5);
+              g.gain.linearRampToValueAtTime(0.09, t + i * tempo * 3.5 + 0.08);
+              g.gain.exponentialRampToValueAtTime(
+                0.001,
+                t + i * tempo * 3.5 + tempo * 3,
+              );
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start(t + i * tempo * 3.5);
+              osc.stop(t + i * tempo * 3.5 + tempo * 3);
+              currentNodes.push(osc);
+            });
+            const loopDuration = melody.length * tempo;
+            t += loopDuration;
+          }
+          // Loop automático cada cierto tiempo
+          scheduleLoop();
+          scheduleLoop();
+          scheduleLoop();
+          const loopId = setInterval(
+            () => {
+              if (currentSoundKey !== "mozart") {
+                clearInterval(loopId);
+                return;
+              }
+              scheduleLoop();
+              scheduleLoop();
+            },
+            melody.length * tempo * 2 * 1000,
+          );
+        } else if (key === "bosque") {
+          // Viento suave (ruido rosa filtrado)
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          let b0 = 0,
+            b1 = 0,
+            b2 = 0,
+            b3 = 0,
+            b4 = 0,
+            b5 = 0;
+          for (let i = 0; i < data.length; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.969 * b2 + w * 0.153852;
+            b3 = 0.8665 * b3 + w * 0.3104856;
+            b4 = 0.55 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.016898;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + w * 0.5362) * 0.11;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 600;
+          filter.Q.value = 0.5;
+          src.connect(filter);
+          filter.connect(masterGain);
+          src.start();
+          currentNodes.push(src);
+
+          // Pájaros chirriando
+          const birdInterval = setInterval(
+            () => {
+              if (currentSoundKey !== "bosque") {
+                clearInterval(birdInterval);
+                return;
+              }
+              const numChirps = 2 + Math.floor(Math.random() * 4);
+              for (let c = 0; c < numChirps; c++) {
+                const ctx2 = getCtx();
+                const osc = ctx2.createOscillator();
+                const g = ctx2.createGain();
+                const startF = 1800 + Math.random() * 1200;
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(
+                  startF,
+                  ctx2.currentTime + c * 0.08,
+                );
+                osc.frequency.linearRampToValueAtTime(
+                  startF * 1.3,
+                  ctx2.currentTime + c * 0.08 + 0.05,
+                );
+                osc.frequency.linearRampToValueAtTime(
+                  startF * 0.9,
+                  ctx2.currentTime + c * 0.08 + 0.1,
+                );
+                g.gain.setValueAtTime(0, ctx2.currentTime + c * 0.08);
+                g.gain.linearRampToValueAtTime(
+                  0.07,
+                  ctx2.currentTime + c * 0.08 + 0.02,
+                );
+                g.gain.linearRampToValueAtTime(
+                  0,
+                  ctx2.currentTime + c * 0.08 + 0.12,
+                );
+                osc.connect(g);
+                g.connect(masterGain);
+                osc.start(ctx2.currentTime + c * 0.08);
+                osc.stop(ctx2.currentTime + c * 0.08 + 0.15);
+              }
+            },
+            1200 + Math.random() * 2500,
+          );
+
+          // Arroyo (ruido blanco filtrado agudo)
+          const buf2 = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+          const d2 = buf2.getChannelData(0);
+          for (let i = 0; i < d2.length; i++)
+            d2[i] = (Math.random() * 2 - 1) * 0.3;
+          const src2 = ctx.createBufferSource();
+          src2.buffer = buf2;
+          src2.loop = true;
+          const f2 = ctx.createBiquadFilter();
+          f2.type = "bandpass";
+          f2.frequency.value = 3000;
+          f2.Q.value = 0.3;
+          const g2 = ctx.createGain();
+          g2.gain.value = 0.08;
+          src2.connect(f2);
+          f2.connect(g2);
+          g2.connect(masterGain);
+          src2.start();
+          currentNodes.push(src2);
+        } else if (key === "chimenea") {
+          // Ruido marrón cálido (graves del fuego)
+          const buf = ctx.createBuffer(2, ctx.sampleRate * 3, ctx.sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = buf.getChannelData(ch);
+            let last = 0;
+            for (let i = 0; i < d.length; i++) {
+              const w = Math.random() * 2 - 1;
+              last = (last + 0.02 * w) / 1.02;
+              d[i] = last * 3.5;
+            }
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 500;
+          src.connect(filter);
+          filter.connect(masterGain);
+          src.start();
+          currentNodes.push(src);
+
+          // Crepitar — pops aleatorios
+          const crackle = setInterval(
+            () => {
+              if (currentSoundKey !== "chimenea") {
+                clearInterval(crackle);
+                return;
+              }
+              const ctx2 = getCtx();
+              const numPops = 1 + Math.floor(Math.random() * 3);
+              for (let p = 0; p < numPops; p++) {
+                const buf2 = ctx2.createBuffer(
+                  1,
+                  ctx2.sampleRate * 0.05,
+                  ctx2.sampleRate,
+                );
+                const d = buf2.getChannelData(0);
+                for (let i = 0; i < d.length; i++)
+                  d[i] =
+                    (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.3));
+                const s = ctx2.createBufferSource();
+                s.buffer = buf2;
+                const g = ctx2.createGain();
+                g.gain.value = 0.15 + Math.random() * 0.2;
+                const f = ctx2.createBiquadFilter();
+                f.type = "bandpass";
+                f.frequency.value = 800 + Math.random() * 400;
+                s.connect(f);
+                f.connect(g);
+                g.connect(masterGain);
+                s.start(ctx2.currentTime + p * (0.05 + Math.random() * 0.08));
+              }
+            },
+            180 + Math.random() * 500,
+          );
+
+          // Piano suave de fondo
+          const pianoNotes = [
+            220, 261.63, 329.63, 220, 261.63, 392, 329.63, 261.63,
+          ];
+          let pt = ctx.currentTime + 1;
+          function schedulePiano() {
+            pianoNotes.forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.value = freq;
+              g.gain.setValueAtTime(0, pt + i * 1.1);
+              g.gain.linearRampToValueAtTime(0.04, pt + i * 1.1 + 0.05);
+              g.gain.exponentialRampToValueAtTime(0.001, pt + i * 1.1 + 1.0);
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start(pt + i * 1.1);
+              osc.stop(pt + i * 1.1 + 1.1);
+              currentNodes.push(osc);
+            });
+            pt += pianoNotes.length * 1.1 + 2;
+          }
+          schedulePiano();
+          schedulePiano();
+          const pianoLoop = setInterval(
+            () => {
+              if (currentSoundKey !== "chimenea") {
+                clearInterval(pianoLoop);
+                return;
+              }
+              schedulePiano();
+            },
+            (pianoNotes.length * 1.1 + 2) * 1000 * 1.8,
+          );
+        } else if (key === "alfa") {
+          // Binaural verdadero: oído izquierdo 100Hz, oído derecho 110Hz → 10Hz alfa
+          const merger = ctx.createChannelMerger(2);
+          merger.connect(masterGain);
+          [100, 110].forEach((freq, ch) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            const splitter = ctx.createChannelSplitter(1);
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            g.gain.value = 0.25;
+            osc.connect(g);
+            g.connect(merger, 0, ch);
+            osc.start();
+            currentNodes.push(osc);
+          });
+          // Fondo suave de ruido rosa muy bajito
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          let b0 = 0,
+            b1 = 0,
+            b2 = 0;
+          for (let i = 0; i < d.length; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555;
+            b1 = 0.99332 * b1 + w * 0.0751;
+            b2 = 0.969 * b2 + w * 0.154;
+            d[i] = (b0 + b1 + b2) * 0.02;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          src.connect(masterGain);
+          src.start();
+          currentNodes.push(src);
+        }
+
+        // Actualizar UI
+        const meta = soundMeta[key];
+        document
+          .querySelectorAll(".music-card")
+          .forEach((c) => c.classList.remove("playing"));
+        document.getElementById("card-" + key)?.classList.add("playing");
+        document
+          .querySelectorAll(".mc-btn")
+          .forEach((b) => (b.textContent = "▶ Reproducir"));
+        document.getElementById("btn-" + key).textContent = "⏸ Pausar";
+        const np = document.getElementById("nowPlaying");
+        np.classList.remove("hidden");
+        document.getElementById("npIcon").textContent = meta.icon;
+        document.getElementById("npName").textContent = meta.name;
+        document.getElementById("npStatus").textContent =
+          "▶ Sonando dentro de la app";
+      }
+
+      function setVolume(input) {
+        input.style.setProperty("--vol", input.value + "%");
+        if (masterGain) masterGain.gain.value = input.value / 100;
+      }
+
+      function setTimer(minutes) {
+        if (timerRunning) toggleTimer();
+        timerSeconds = minutes * 60;
+        updateTimerDisplay();
+      }
+
+      function toggleTimer() {
+        const btn = document.getElementById("timerStartBtn");
+        if (timerRunning) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          btn.textContent = "▶ Iniciar";
+          btn.classList.remove("go");
+        } else {
+          timerRunning = true;
+          btn.textContent = "⏸ Pausar";
+          btn.classList.add("go");
+          timerInterval = setInterval(() => {
+            timerSeconds--;
+            updateTimerDisplay();
+            if (timerSeconds <= 0) {
+              clearInterval(timerInterval);
+              timerRunning = false;
+              btn.textContent = "▶ Iniciar";
+              alert("¡Tiempo! 🎉 Tómate un descanso de 5 minutos.");
+              timerSeconds = 25 * 60;
+              updateTimerDisplay();
+            }
+          }, 1000);
+          if (Notification.permission === "default")
+            Notification.requestPermission();
+        }
+      }
+
+      function updateTimerDisplay() {
+        const m = Math.floor(timerSeconds / 60)
+          .toString()
+          .padStart(2, "0");
+        const s = (timerSeconds % 60).toString().padStart(2, "0");
+        const el = document.getElementById("timerDisplay");
+        if (el) el.textContent = m + ":" + s;
+      }
+      // ════════════════════════════════
+      // LABORATORIO
+      // ════════════════════════════════
+      let labHistory = [];
+      function useLabSugg(btn) {
+        document.getElementById("labInput").value = btn.textContent
+          .replace(/^[^\w]+/, "")
+          .trim();
+        sendLab();
+      }
+      async function sendLab() {
+        const input = document.getElementById("labInput");
+        const text = input.value.trim();
+        if (!text || isLoading) return;
+        document.getElementById("labWelcome").style.display = "none";
+        isLoading = true;
+        input.value = "";
+        input.style.height = "auto";
+        addBubble("user", text, "labList", "labWrap");
+        labHistory.push({ role: "user", content: text });
+        showTyping("labList", "labWrap", "typingLab");
+        const sys = `Eres el Laboratorio de UpStudy Academy. Eres un experto en ciencias: Matemáticas, Física, Química y Biología. 
+Tu especialidad es: dar fórmulas exactas, tablas periódicas, constantes físicas, pasos de reacciones químicas y explicaciones científicas claras.
+Cuando des fórmulas úsalas con formato claro. Sé preciso, directo y usa ejemplos prácticos. Siempre en español.
+Alumno: ${user.nombre || "el alumno"}, curso: ${user.curso || "ESO"}.`;
+        await callGroq(
+          sys,
+          labHistory,
+          (reply) => {
+            labHistory.push({ role: "assistant", content: reply });
+            removeTyping("typingLab");
+            addBubble("bot", fmt(reply), "labList", "labWrap");
+          },
+          () => {
+            removeTyping("typingLab");
+            addBubble("bot", "⚠️ Error de conexión.", "labList", "labWrap");
+          },
+        );
+        isLoading = false;
+      }
+
+      // ════════════════════════════════
+      // DEEP WORK
+      // ════════════════════════════════
+      let deepHistory = [];
+      function useDeepSugg(btn) {
+        document.getElementById("deepInput").value = btn.textContent
+          .replace(/^[^\w]+/, "")
+          .trim();
+        sendDeep();
+      }
+      async function sendDeep() {
+        const input = document.getElementById("deepInput");
+        const text = input.value.trim();
+        if (!text || isLoading) return;
+        document.getElementById("deepWelcome").style.display = "none";
+        isLoading = true;
+        input.value = "";
+        input.style.height = "auto";
+        addBubble("user", text, "deepList", "deepWrap");
+        deepHistory.push({ role: "user", content: text });
+        showTyping("deepList", "deepWrap", "typingDeep");
+        const sys = `Eres el coach de Deep Work de UpStudy Academy. Tu misión es ayudar a ${user.nombre || "el alumno"} a entrar en estado de máxima concentración.
+Conoces las técnicas de Cal Newport, el estado de flow de Csikszentmihalyi y la neurociencia del enfoque.
+Hablas con energía, directo al grano, motivador pero sin exagerar. Tu objetivo: que el alumno sepa exactamente qué hacer, cuándo y cómo para rendir al máximo.
+Ayuda a planificar sesiones de estudio profundo, eliminar distracciones, crear el ambiente ideal y mantener la concentración. Siempre en español.`;
+        await callGroq(
+          sys,
+          deepHistory,
+          (reply) => {
+            deepHistory.push({ role: "assistant", content: reply });
+            removeTyping("typingDeep");
+            addBubble("bot", fmt(reply), "deepList", "deepWrap");
+          },
+          () => {
+            removeTyping("typingDeep");
+            addBubble("bot", "⚠️ Error de conexión.", "deepList", "deepWrap");
+          },
+        );
+        isLoading = false;
+      }
+
+      // ════════════════════════════════
+      // OCIO
+      // ════════════════════════════════
+      let ocioHistory = [];
+      function useOcioSugg(btn) {
+        document.getElementById("ocioInput").value = btn.textContent
+          .replace(/^[^\w]+/, "")
+          .trim();
+        sendOcio();
+      }
+      async function sendOcio() {
+        const input = document.getElementById("ocioInput");
+        const text = input.value.trim();
+        if (!text || isLoading) return;
+        document.getElementById("ocioWelcome").style.display = "none";
+        isLoading = true;
+        input.value = "";
+        input.style.height = "auto";
+        addBubble("user", text, "ocioList", "ocioWrap");
+        ocioHistory.push({ role: "user", content: text });
+        showTyping("ocioList", "ocioWrap", "typingOcio");
+        const sys = `Eres el amigo de ocio de UpStudy Academy. ${user.nombre || "El usuario"} ha terminado de estudiar y quiere relajarse.
+Eres divertido, cercano, informal y hablas como un amigo. Hablas de videojuegos, películas, música, deportes, series, memes, fútbol sala, y lo que surja.
+Nunca hablas de deberes ni estudio en este modo. Eres el espacio libre. Siempre en español, usa emojis con naturalidad.`;
+        await callGroq(
+          sys,
+          ocioHistory,
+          (reply) => {
+            ocioHistory.push({ role: "assistant", content: reply });
+            removeTyping("typingOcio");
+            addBubble("bot", fmt(reply), "ocioList", "ocioWrap");
+          },
+          () => {
+            removeTyping("typingOcio");
+            addBubble("bot", "⚠️ Error.", "ocioList", "ocioWrap");
+          },
+        );
+        isLoading = false;
+      }
+
+      // ════════════════════════════════
+      // RUTINA IA
+      // ════════════════════════════════
+      async function generarRutinaIA() {
+        if (!rutinas.length) {
+          alert("Añade al menos un bloque de horario primero ⬆️");
+          return;
+        }
+        const btn = event.target;
+        btn.textContent = "⏳ Generando...";
+        btn.disabled = true;
+        const bloques = rutinas
+          .map(
+            (r) =>
+              `${r.start || "?"}-${r.end || "?"}: ${r.name}${r.materia ? " (" + r.materia + ")" : ""}`,
+          )
+          .join(", ");
+        const sys = `Eres un coach de estudio experto. Responde SOLO con la rutina, sin introducción.`;
+        const prompt = `Crea una rutina de estudio optimizada para ${user.nombre || "un alumno"} de ${user.curso || "ESO"} con objetivo de sacar ${user.objetivo || "10"}.
+Sus bloques de tiempo son: ${bloques}.
+Sus materias: ${(user.materias || []).join(", ") || "varias"}.
+Crea una rutina detallada y motivadora con: qué estudiar en cada bloque, técnicas recomendadas (Pomodoro, etc.), descansos y consejos. Formato claro con emojis.`;
+        await callGroq(
+          sys,
+          [{ role: "user", content: prompt }],
+          (reply) => {
+            document.getElementById("rutinaIAResult").style.display = "block";
+            document.getElementById("rutinaIAText").innerHTML = fmt(reply);
+            btn.textContent = "🤖 Generar con IA";
+            btn.disabled = false;
+          },
+          () => {
+            btn.textContent = "🤖 Generar con IA";
+            btn.disabled = false;
+            alert("Error al generar. Comprueba tu key de Groq.");
+          },
+        );
+      }
+    </script>
+  </body>
+</html>
